@@ -1,9 +1,54 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Instrumento digital para medir la distancia entre el chasis del coche RC y la superficie de apoyo durante la puesta a punto."><title>Medidor de altura del chasis | JACRC</title><link rel="stylesheet" href="../estilos.css"></head><body><header class="top"><div class="wrap bar"><a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a><nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#descargas">Descargas</a></nav></div></header>
-<main class="wrap">
-  <section class="section detail">
-    <div><p class="state">JACRC Height · Prototipo</p><h1>Medidor de altura del chasis</h1><p>Instrumento digital para medir la distancia entre el chasis del coche RC y la superficie de apoyo durante la puesta a punto.</p></div>
-    <figure><img src="../assets/boceto-height.jpg" alt=""><figcaption>Imagen ilustrativa del boceto de JACRC.</figcaption></figure>
-  </section>
-  <section class="section"><div class="panel"><h2>Estado del proyecto</h2><p>El prototipo tiene la electrónica montada, con ESP32, pantalla OLED y tres pulsadores. Se ha trabajado en el esquema eléctrico, la carcasa, el buje y la palanca.</p><p>Queda por completar la carcasa y documentar el montaje final.</p><a class="textlink" href="../index.html#height">Volver a proyectos</a></div></section>
-</main><footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Medidor digital JACRC de altura del chasis RC. Manual, firmware V09, esquema y modelos para imprimir en 3D.">
+  <title>Medidor de altura del chasis | JACRC</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a>
+    <nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#descargas">Descargas</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="section detail">
+      <div>
+        <p class="state">JACRC Height · Terminado</p>
+        <h1>Medidor de altura del chasis</h1>
+        <p>Mide en milímetros la distancia entre el chasis del coche RC y la superficie de apoyo para ajustar su altura. La lectura aparece en la pantalla OLED y el botón <strong>GIRO</strong> invierte la orientación.</p>
+        <a class="button" href="#archivos">Ver manual y archivos de fabricación</a>
+      </div>
+      <figure><img src="../assets/medidor-altura-en-uso.jpg" alt="Medidor de altura JACRC en uso"><figcaption>Medidor de altura del chasis en uso.</figcaption></figure>
+    </section>
+    <section class="section detail">
+      <div>
+        <h2>Montaje y calibración</h2>
+        <p>El conjunto usa el cuerpo M14, la tapa superior M17, la tapa de pilas B04 y tres pilas AAA. El firmware V09 guarda la curva de calibración tras completar cuatro puntos: el tope de 2,5 mm y las referencias de 10, 20 y 30 mm del calibrador.</p>
+        <p>Para medir, baja la galga desde arriba hasta que toque el chasis. El manual describe los mandos y la calibración.</p>
+      </div>
+      <figure><img src="../assets/medidor-altura-estuche.jpg" alt="Estuche abierto del medidor JACRC" loading="lazy"><figcaption>Estuche del medidor.</figcaption></figure>
+    </section>
+    <section class="section" id="archivos">
+      <div class="panel">
+        <h2>Descargas del medidor</h2>
+        <p>El proyecto completo incluye modelos STL, 3MF y STEP, fuentes CAD, firmware Arduino V09, esquema en PNG y SVG, manual, expediente técnico, catálogo y logotipos. Incluye el estuche T16. La revisión T17 se ofrece por separado.</p>
+        <div class="actions">
+          <a class="button" href="../descargas/altura/JACRC_Proyecto_Final.zip" download>Descargar proyecto completo <small>ZIP</small></a>
+          <a class="button secondary" href="../descargas/altura/Manual_de_usuario_JACRC.docx" download>Manual de usuario <small>DOCX</small></a>
+          <a class="button secondary" href="../descargas/altura/Estuche_JACRC_T17.zip" download>Estuche T17 <small>ZIP</small></a>
+        </div>
+        <ul>
+          <li><a href="../descargas/altura/JACRC_Medidor_V09.ino" download>Firmware V09 para Arduino</a></li>
+          <li><a href="../descargas/altura/Esquema_medidor_RC_completo.png">Ver esquema eléctrico</a> · <a href="../descargas/altura/Esquema_medidor_RC_completo.svg" download>Descargar SVG</a></li>
+          <li><a href="../descargas/altura/JACRC_Instrucciones_para_la_caja.pdf" download>Instrucciones para la caja (PDF)</a></li>
+          <li><a href="../descargas/altura/Expediente_tecnico_JACRC.docx" download>Expediente técnico</a> · <a href="../descargas/altura/Catalogo_JACRC.docx" download>Catálogo</a> · <a href="../assets/medidor-altura-ficha-whatsapp.png" download>Ficha para WhatsApp</a></li>
+        </ul>
+        <a class="textlink" href="../index.html#height">Volver a proyectos</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer>
+</body>
+</html>
