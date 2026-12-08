@@ -3,3 +3,33 @@
 @media(max-width:850px){.cards,.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:.55rem}.hero{background:linear-gradient(0deg,#0d1016 12%,#0d1016db 45%,#0d10161a 100%),url(assets/buggy.jpg) right top/auto 60% no-repeat}.intro{padding-top:10rem;padding-bottom:2rem}.cards,.catalog,.detail{grid-template-columns:1fr}.section{padding-block:1.55rem}.detail{gap:1rem}.detail h1{max-width:none}.button{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.download-catalog {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.download-catalog article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.download-catalog .state {
+  color: #ffb3b5;
+  margin: 0 0 .45rem;
+}
+.download-catalog .download-summary {
+  margin: 0 0 1rem;
+}
+.download-catalog .actions {
+  align-items: center;
+  margin-top: auto;
+}
+.download-catalog .textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .download-catalog {
+    grid-template-columns: 1fr;
+  }
+}
