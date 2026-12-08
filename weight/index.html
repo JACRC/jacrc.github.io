@@ -6,14 +6,40 @@
     <figure><img src="../assets/rc-scale-coche-en-basculas.jpg" alt="Buggy RC con una rueda en cada báscula"><figcaption>El coche sobre las cuatro plataformas durante las pruebas.</figcaption></figure>
   </section>
   <section class="section detail">
-    <div><h2>Qué se está probando</h2><p>La app Android RC SCALE PRO contempla coches 2WD y 4WD, con funciones de tara y calibración. Se documentaron las cuatro conexiones, la tara conjunta a 0,0 g y un pesaje real de 1.738,9 g en el Pixel.</p><p>Queda por documentar la repetibilidad del conjunto calibrado y validar el guardado de pesajes reales. El material de montaje y fabricación corresponde a revisiones de pruebas.</p></div>
-    <figure><img src="../assets/bascula-diseno-caja.png" alt="Vista del diseño de la caja de una báscula RC SCALE PRO" loading="lazy"><figcaption>Vista CAD de la caja de una báscula.</figcaption></figure>
+    <div>
+      <h2>Cómo funciona el sistema</h2>
+      <p>Cada rueda descansa sobre su propia plataforma. Una célula de carga mide el peso de esa rueda y el módulo ESP32-C3 lo envía por Bluetooth a la app Android. La app identifica cada unidad por su posición y muestra las cuatro lecturas en una misma pantalla.</p>
+      <p>Al tener las cuatro lecturas, la app calcula el total y el reparto entre el eje delantero y el trasero, entre el lado izquierdo y el derecho, y entre las dos diagonales. Así puedes observar cuánto cambia el reparto al recolocar la batería o después de tocar un ajuste de suspensión.</p>
+      <p>La app admite configuraciones 2WD y 4WD. Para empezar, asigna las cuatro posiciones por Bluetooth, calibra cada báscula y haz la tara conjunta con las plataformas vacías. Después coloca el coche. El <a href="manual.html#preparacion">manual de primera puesta en marcha</a> explica cada paso.</p>
+    </div>
+    <figure><a href="../assets/rc-scale-cuatro-plataformas.jpg"><img src="../assets/rc-scale-cuatro-plataformas.jpg" alt="Las cuatro básculas JACRC encendidas y dispuestas sin carga" loading="lazy"></a><figcaption>Las cuatro plataformas físicas antes de colocar el coche. Pulsa la foto para ampliarla.</figcaption></figure>
+  </section>
+  <section class="section detail">
+    <div>
+      <h2>Un pesaje real del XRAY XB4 2025</h2>
+      <p>En la prueba del 8 de diciembre, la app recibió las cuatro lecturas del coche 4WD y mostró un total de <strong>1.738,9 g</strong>.</p>
+      <ul>
+        <li><strong>Por rueda:</strong> delantera izquierda 409,6 g, delantera derecha 413,1 g, trasera izquierda 443,9 g y trasera derecha 472,3 g.</li>
+        <li><strong>Por eje:</strong> delantero 47,3 % y trasero 52,7 %.</li>
+        <li><strong>Por lado:</strong> izquierdo 49,1 % y derecho 50,9 %.</li>
+        <li><strong>Por diagonal:</strong> delantera derecha + trasera izquierda 49,3 %, y delantera izquierda + trasera derecha 50,7 %.</li>
+      </ul>
+      <p>Estas cifras describen ese coche en esa sesión. Al comparar dos ajustes del mismo coche, conserva la posición de las plataformas y orienta el coche de la misma manera.</p>
+    </div>
+    <figure><a href="../assets/rc-scale-pesaje-real.png"><img src="../assets/rc-scale-pesaje-real.png" alt="Captura del pesaje real del XRAY XB4 con cuatro básculas y 1.738,9 g de peso total" width="1080" height="2340" loading="lazy" style="max-width:300px;margin-inline:auto"></a><figcaption>Pesaje en el Pixel con las cuatro básculas conectadas. Pulsa la captura para ampliarla.</figcaption></figure>
+  </section>
+  <section class="section detail">
+    <div>
+      <h2>Montaje y estado de las pruebas</h2>
+      <p>La documentación incluye el plano de montaje y cableado y los modelos M4 de las plataformas. La vista CAD muestra cómo se distribuyen las piezas de la caja. Los archivos corresponden a revisiones de pruebas.</p>
+      <p>Ya se han registrado las cuatro conexiones simultáneas, <a href="../assets/rc-scale-tara-real.png">la confirmación de la tara conjunta a 0,0 g</a> y lecturas reales en Pesaje y Ajuste. Falta documentar la repetibilidad de las cuatro unidades calibradas y validar el guardado de pesajes reales. La guía de precarga con lecturas reales sigue pendiente.</p>
+    </div>
+    <figure><a href="../assets/bascula-diseno-caja.png"><img src="../assets/bascula-diseno-caja.png" alt="Vista del diseño de la caja de una báscula RC SCALE PRO" loading="lazy"></a><figcaption>Vista CAD de la caja de una báscula.</figcaption></figure>
   </section>
   <section class="section" aria-labelledby="pantallas">
     <h2 id="pantallas">La app RC SCALE PRO</h2>
     <p>Capturas de la versión Android 0.3.25. Pesaje y Ajuste muestran lecturas reales de las cuatro plataformas. El historial y la calibración de suspensión se muestran en modo de simulación.</p>
     <div class="catalog">
-      <article><h3>Pesaje</h3><a href="../assets/rc-scale-pesaje-real.png"><img src="../assets/rc-scale-pesaje-real.png" alt="Ampliar la pantalla de pesaje, con las cuatro ruedas, los ejes, los lados y las diagonales" width="1080" height="2340" loading="lazy"></a></article>
       <article><h3>Garaje</h3><a href="../assets/rc-scale-garaje.png"><img src="../assets/rc-scale-garaje.png" alt="Ampliar la pantalla de selección de vehículo y condiciones de pista" width="1080" height="2340" loading="lazy"></a></article>
       <article><h3>Calibración</h3><a href="../assets/rc-scale-calibracion.png"><img src="../assets/rc-scale-calibracion.png" alt="Ampliar la pantalla de calibración por rueda y demostración de suspensión" width="1080" height="2340" loading="lazy"></a></article>
       <article><h3>Ajuste</h3><a href="../assets/rc-scale-ajuste-real.png"><img src="../assets/rc-scale-ajuste-real.png" alt="Ampliar la pantalla de Ajuste con las cuatro básculas conectadas" width="1080" height="2340" loading="lazy"></a></article>
