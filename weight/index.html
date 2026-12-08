@@ -2,8 +2,37 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Cuatro plataformas Bluetooth para pesar las ruedas de un coche RC y calcular el peso total y el reparto por ejes, lados y diagonales."><title>Báscula de pesaje completo por ejes | JACRC</title><link rel="stylesheet" href="../estilos.css"></head><body><header class="top"><div class="wrap bar"><a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a><nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#descargas">Descargas</a></nav></div></header>
 <main class="wrap">
   <section class="section detail">
-    <div><p class="state">JACRC Weight · En desarrollo</p><h1>Báscula de pesaje completo por ejes</h1><p>Cuatro plataformas Bluetooth para pesar las ruedas de un coche RC y calcular el peso total y el reparto por ejes, lados y diagonales.</p></div>
-    <figure><img src="../assets/boceto-weight.jpg" alt=""><figcaption>Imagen ilustrativa del boceto de JACRC.</figcaption></figure>
+    <div><p class="state">JACRC Weight · En periodo de pruebas</p><h1>Báscula de pesaje completo por ejes</h1><p>Cuatro plataformas Bluetooth para pesar las ruedas de un coche RC y calcular el peso total y el reparto por ejes, lados y diagonales.</p><div class="actions"><a class="button" href="manual.html">Manual de operaciones</a><a class="button secondary" href="#archivos">Ver app y archivos de fabricación</a></div></div>
+    <figure><img src="../assets/rc-scale-coche-en-basculas.jpg" alt="Buggy RC con una rueda en cada báscula"><figcaption>El coche sobre las cuatro plataformas durante las pruebas.</figcaption></figure>
   </section>
-  <section class="section"><div class="panel"><h2>Estado del proyecto</h2><p>La app Android RC SCALE PRO contempla coches 2WD y 4WD, con funciones de tara y calibración. Una báscula ya transmite el peso al móvil y la versión 0.3.25 se instaló en el Pixel.</p><p>Falta validar las cuatro plataformas juntas con lecturas reales.</p><a class="textlink" href="../index.html#weight">Volver a proyectos</a></div></section>
+  <section class="section detail">
+    <div><h2>Qué se está probando</h2><p>La app Android RC SCALE PRO contempla coches 2WD y 4WD, con funciones de tara y calibración. Se documentaron las cuatro conexiones, la tara conjunta a 0,0 g y un pesaje real de 1.738,9 g en el Pixel.</p><p>Queda por documentar la repetibilidad del conjunto calibrado y validar el guardado de pesajes reales. El material de montaje y fabricación corresponde a revisiones de pruebas.</p></div>
+    <figure><img src="../assets/bascula-diseno-caja.png" alt="Vista del diseño de la caja de una báscula RC SCALE PRO" loading="lazy"><figcaption>Vista CAD de la caja de una báscula.</figcaption></figure>
+  </section>
+  <section class="section" aria-labelledby="pantallas">
+    <h2 id="pantallas">La app RC SCALE PRO</h2>
+    <p>Capturas de la versión Android 0.3.25. Pesaje y Ajuste muestran lecturas reales de las cuatro plataformas. El historial y la calibración de suspensión se muestran en modo de simulación.</p>
+    <div class="catalog">
+      <article><h3>Pesaje</h3><a href="../assets/rc-scale-pesaje-real.png"><img src="../assets/rc-scale-pesaje-real.png" alt="Ampliar la pantalla de pesaje, con las cuatro ruedas, los ejes, los lados y las diagonales" width="1080" height="2340" loading="lazy"></a></article>
+      <article><h3>Garaje</h3><a href="../assets/rc-scale-garaje.png"><img src="../assets/rc-scale-garaje.png" alt="Ampliar la pantalla de selección de vehículo y condiciones de pista" width="1080" height="2340" loading="lazy"></a></article>
+      <article><h3>Calibración</h3><a href="../assets/rc-scale-calibracion.png"><img src="../assets/rc-scale-calibracion.png" alt="Ampliar la pantalla de calibración por rueda y demostración de suspensión" width="1080" height="2340" loading="lazy"></a></article>
+      <article><h3>Ajuste</h3><a href="../assets/rc-scale-ajuste-real.png"><img src="../assets/rc-scale-ajuste-real.png" alt="Ampliar la pantalla de Ajuste con las cuatro básculas conectadas" width="1080" height="2340" loading="lazy"></a></article>
+      <article><h3>Historial</h3><a href="../assets/rc-scale-historial.png"><img src="../assets/rc-scale-historial.png" alt="Ampliar la pantalla de historial y comparación de configuraciones simuladas" width="1080" height="2340" loading="lazy"></a></article>
+    </div>
+  </section>
+  <section class="section" id="archivos">
+    <div class="panel">
+      <h2>Descargas de RC SCALE PRO</h2>
+      <div class="actions">
+        <a class="button" href="../descargas/basculas/RC_SCALE_PRO_Android_V0.3.25_Pixel7Pro.apk" download>Descargar app de pruebas 0.3.25 <small>APK</small></a>
+        <a class="button secondary" href="../descargas/basculas/Plataformas_PesajeRC_M4.zip" download>Modelos de plataformas M4 <small>ZIP</small></a>
+      </div>
+      <ul>
+        <li><a href="../descargas/basculas/RC_SCALE_PRO_Android_V0.3.25_guia.md" download>Guía de la app 0.3.25</a> · <a href="../descargas/basculas/RC_SCALE_PRO_Android_V0.3.25_fuentes.zip" download>Código fuente Android</a></li>
+        <li><a href="../descargas/basculas/PesajeRC_BLE_LED.zip" download>Firmware de referencia para ESP32-C3</a> · <a href="../descargas/basculas/PROTOCOLO_BLE.md" download>Protocolo Bluetooth LE</a></li>
+        <li><a href="../descargas/basculas/Montaje_y_cableado_V8_HX711_corregido.pdf" download>Plano de montaje y cableado V8 (PDF)</a></li>
+      </ul>
+      <a class="textlink" href="../index.html#weight">Volver a proyectos</a>
+    </div>
+  </section>
 </main><footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer></body></html>

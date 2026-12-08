@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual de operaciones de RC SCALE PRO para Android 0.3.25: conexión Bluetooth, garaje, pesaje, calibración, ajuste e historial.">
+  <title>Manual de operaciones de RC SCALE PRO | JACRC</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a>
+    <nav aria-label="Principal"><a href="index.html">Proyecto</a><a href="index.html#archivos">Descargas</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="section">
+      <p class="state">Android 0.3.25 · En periodo de pruebas</p>
+      <h1>Manual de operaciones de RC SCALE PRO</h1>
+      <p>Guía para preparar las cuatro plataformas, conectarlas al móvil, calibrarlas y leer el reparto de pesos de un coche RC.</p>
+      <div class="panel">
+        <p><strong>Modo real:</strong> conexión Bluetooth, lectura por rueda, tara, calibración de básculas y lectura de pesos en Pesaje y Ajuste.</p>
+        <p><strong>Modo de demostración:</strong> el historial de configuraciones, la comparación de setups y el asistente de suspensión usan datos simulados. El guardado de pesajes reales sigue pendiente de validación.</p>
+      </div>
+    </section>
+    <nav class="section catalog" aria-label="Apartados del manual">
+      <a href="#preparacion">Primera puesta en marcha</a><a href="#garaje">Garaje</a>
+      <a href="#pesaje">Pesaje</a><a href="#calibrar">Calibrar</a>
+      <a href="#ajuste">Ajuste</a><a href="#historial">Historial</a>
+      <a href="#configuracion">Configuración y datos</a><a href="#problemas">Incidencias y comprobaciones</a>
+    </nav>
+    <section class="section" id="preparacion">
+      <h2>Primera puesta en marcha</h2>
+      <div class="detail">
+        <div>
+          <h3>1. Prepara las plataformas</h3>
+          <p>Colócalas en una superficie rígida, plana y nivelada, a la misma altura y sin que se toquen. Ajusta la separación al ancho y a la distancia entre ejes del coche. Déjalas vacías.</p>
+          <p>Identifica cada posición mirando en el sentido de marcha del coche: DI es delantera izquierda, DD delantera derecha, TI trasera izquierda y TD trasera derecha.</p>
+          <h3>2. Conecta y asigna cada báscula por Bluetooth</h3>
+          <p>Instala la <a href="index.html#archivos">app de pruebas 0.3.25</a>, activa Bluetooth y concede los permisos que solicite Android. En <strong>Pesaje</strong>, abre el icono Bluetooth, elige una rueda, enciende su báscula, pulsa <strong>Buscar básculas</strong> y selecciona su dirección. Repite con las cuatro posiciones. Puedes dejar encendidas las unidades ya asignadas.</p>
+          <p>La app recuerda las asignaciones. Si tienes que cambiar una unidad de posición, usa <strong>Desconectar</strong> para liberar esa rueda.</p>
+        </div>
+        <figure><a href="../assets/rc-scale-cuatro-plataformas.jpg"><img src="../assets/rc-scale-cuatro-plataformas.jpg" alt="Las cuatro plataformas físicas colocadas sin carga" loading="lazy"></a><figcaption>Las cuatro básculas preparadas antes de colocar el coche.</figcaption></figure>
+      </div>
+      <h3>3. Calibra cada báscula por separado</h3>
+      <p>En <strong>Calibrar</strong>, elige la rueda. Haz la tara con la plataforma vacía, introduce la masa de referencia en gramos, coloca el peso centrado y confirma. Comprueba la lectura con el peso colocado y el regreso a cero al retirarlo. Repite con las cuatro unidades. Consulta <a href="#calibrar">la calibración paso a paso</a> si necesitas los nombres de los botones.</p>
+      <h3>4. Haz la tara conjunta</h3>
+      <p>Con las cuatro plataformas vacías, quietas y conectadas, vuelve a <strong>Pesaje</strong> y pulsa <strong>TARA</strong>. Espera a que aparezca «Tara confirmada en las cuatro básculas» y comprueba que las cuatro ruedas muestran 0,0 g. <a href="../assets/rc-scale-tara-real.png">Ver la captura real de la tara</a>.</p>
+      <div class="detail">
+        <div>
+          <h3>5. Coloca el coche y haz el primer pesaje</h3>
+          <p>Centra cada rueda sobre su plataforma y comprueba que el chasis no toca la mesa ni otro objeto. Deja que se asiente el coche antes de leer el peso. No pulses TARA con el coche encima.</p>
+          <p>Comprueba que la app indica <strong>4/4 con peso · 4/4 conectadas</strong>. En la prueba del XRAY XB4 2025 4WD, el total fue <strong>1.738,9 g</strong>, con el 47,3 % en el eje delantero y el 52,7 % en el trasero. <a href="../assets/rc-scale-pesaje-real.png">Ver la captura del pesaje real</a>.</p>
+        </div>
+        <figure><a href="../assets/rc-scale-coche-en-basculas.jpg"><img src="../assets/rc-scale-coche-en-basculas.jpg" alt="Una rueda del buggy sobre cada una de las cuatro plataformas" loading="lazy"></a><figcaption>Colocación del coche para el primer pesaje.</figcaption></figure>
+      </div>
+    </section>
+    <div class="section"><h2>Referencia por pantallas</h2></div>
+    <section class="section" id="garaje">
+      <h2>Garaje</h2>
+      <p>Aquí eliges el vehículo activo y defines la configuración con la que vas a trabajar. Pulsa un coche en <strong>Mis vehículos</strong> o usa <strong>Añadir vehículo</strong>. Introduce el nombre, indica si es 2WD o 4WD y añade una foto si quieres. El formulario permite introducir el paso de rosca delantero y trasero en mm por vuelta para el asistente de ajuste.</p>
+      <p>En <strong>Configuración de trabajo</strong>, revisa la transmisión y las condiciones de pista, <strong>Seco</strong> o <strong>Mojado</strong>. La ficha del vehículo muestra el último peso y la última diagonal cuando dispone de datos del garaje. Las referencias a setups corresponden al entorno de simulación de esta versión.</p>
+      <p>Usa <strong>Añadir foto</strong>, <strong>Cambiar foto</strong> o <strong>Quitar foto</strong> para gestionar la imagen. La app conserva el original. <strong>Eliminar vehículo seleccionado</strong> también elimina sus ajustes y los setups asociados que indique la confirmación. Debe quedar al menos un vehículo.</p>
+      <a href="../assets/rc-scale-garaje.png">Ampliar captura de Garaje</a>
+    </section>
+    <section class="section" id="pesaje">
+      <h2>Pesaje</h2>
+      <ol>
+        <li>Comprueba que las cuatro plataformas aparecen conectadas. Si una indica <strong>Báscula sin calibrar</strong>, calibra esa unidad antes de pesar.</li>
+        <li>Con las plataformas vacías y quietas, pulsa <strong>TARA</strong> y confirma. Espera el mensaje <strong>Tara confirmada en las cuatro básculas</strong>. El dibujo distingue cada rueda pendiente y confirmada.</li>
+        <li>Coloca el coche con una rueda sobre cada plataforma, en su orientación correcta. Comprueba que el chasis no toca otros objetos. Espera a que se estabilicen las lecturas antes de anotar los datos.</li>
+        <li>Lee el peso de cada rueda y el total. La app muestra el peso total real cuando recibe cuatro lecturas. Los porcentajes requieren además que el total sea positivo.</li>
+      </ol>
+      <ul>
+        <li><strong>Eje delantero:</strong> DI + DD. <strong>Eje trasero:</strong> TI + TD.</li>
+        <li><strong>Lado izquierdo:</strong> DI + TI. <strong>Lado derecho:</strong> DD + TD.</li>
+        <li><strong>Cruzados:</strong> DD + TI y DI + TD. El porcentaje de cada grupo es su peso dividido por el total, multiplicado por 100.</li>
+      </ul>
+      <p>Tras confirmarse la tara de cada rueda, Pesaje y Ajuste muestran como 0 g las lecturas entre −2 y +2 g de esa unidad. La comprobación de calibración conserva la lectura original. El firmware no transmite una señal de estabilidad ni el nivel de batería de la báscula.</p>
+      <a href="../assets/rc-scale-pesaje-real.png">Ampliar captura de Pesaje</a>
+    </section>
+    <section class="section" id="calibrar">
+      <h2>Calibrar</h2>
+      <h3>Calibración real de una báscula</h3>
+      <ol>
+        <li>Conecta la plataforma y abre <strong>Calibrar</strong>. Pulsa el botón de la rueda que quieres calibrar.</li>
+        <li>Retira todo de la plataforma, espera a que quede quieta y pulsa <strong>La báscula está vacía · Hacer tara</strong>.</li>
+        <li>Introduce en gramos la masa de un objeto pesado previamente en una báscula de referencia. El asistente recomienda entre 300 y 700 g. Pulsa <strong>Continuar</strong>.</li>
+        <li>Centra el objeto sobre la plataforma sin que toque nada más. Cuando esté quieto, pulsa <strong>Calibrar con este peso</strong> y déjalo colocado hasta recibir la confirmación.</li>
+        <li>Compara la lectura con la masa conocida. Retira el objeto y comprueba la vuelta a cero. Puedes pulsar <strong>Calibrar otra báscula</strong> y repetir. La propia unidad guarda los parámetros de calibración.</li>
+      </ol>
+      <h3>Calibración de suspensión</h3>
+      <p>El botón <strong>Calibrar suspensión</strong> abre la demostración del asistente de amortiguadores. Sus resultados son simulados. La calibración real de las plataformas se hace con los botones de rueda, en el apartado anterior.</p>
+      <a href="../assets/rc-scale-calibracion.png">Ampliar captura de Calibrar</a>
+    </section>
+    <section class="section" id="ajuste">
+      <h2>Ajuste</h2>
+      <p>Con las básculas conectadas, <strong>Ajuste</strong> muestra las mismas lecturas Bluetooth que <strong>Pesaje</strong>. Usa las tarjetas de ejes, lados y diagonales para comprobar qué efecto ha tenido un cambio físico en el coche.</p>
+      <ol>
+        <li>Anota el peso inicial y el reparto con el vehículo listo para medir.</li>
+        <li>Haz un solo cambio de puesta a punto cada vez y devuelve el coche a las plataformas con la misma orientación.</li>
+        <li>Compara especialmente el cruzado <strong>DI + TD</strong> con tu objetivo y revisa cómo varían los pesos por rueda y por eje.</li>
+      </ol>
+      <p>La orientación de precarga a partir de lecturas reales sigue en pruebas. <a href="../assets/rc-scale-ajuste-real.png">Ver la captura de Ajuste con lecturas reales</a>. La calibración de suspensión, la previsión de transferencia y el aprendizaje del asistente corresponden a la demostración.</p>
+    </section>
+    <section class="section" id="historial">
+      <h2>Historial</h2>
+      <p><strong>Historial</strong> reúne los setups simulados. Filtra por vehículo, condiciones de pista (<strong>Todos</strong>, <strong>Seco</strong> o <strong>Mojado</strong>) y fechas. Pulsa <strong>Quitar filtro de fechas</strong> para volver a ver todos los registros que cumplan los otros filtros.</p>
+      <p>Selecciona dos configuraciones y pulsa <strong>Comparar setups (2/2)</strong>. Puedes comparar los campos que hayas guardado, como altura, tiempo por vuelta y observaciones. El tiempo por vuelta es un dato introducido en el setup. La integración con cronometraje externo se estudia en <a href="../timing/index.html">JACRC Timing</a>.</p>
+      <p><strong>Seleccionar varios para eliminar</strong> activa la selección de registros para borrado. Si la lista está vacía, revisa primero el vehículo y los filtros.</p>
+      <a href="../assets/rc-scale-historial.png">Ampliar captura de Historial</a>
+    </section>
+    <section class="section" id="configuracion">
+      <h2>Configuración y datos</h2>
+      <p>Abre el icono de engranaje. Las opciones de tolerancia y aprendizaje afectan al asistente simulado de suspensión. Para gestionar las configuraciones guardadas, usa estas opciones:</p>
+      <ul>
+        <li><strong>Exportar setups a CSV:</strong> genera una tabla de los setups simulados para consultar fuera de la app.</li>
+        <li><strong>Crear copia de seguridad:</strong> guarda un archivo JSON con los datos del garaje y los setups.</li>
+        <li><strong>Importar setups y vehículos faltantes:</strong> selecciona una copia JSON y usa esta opción para incorporar los elementos que falten.</li>
+      </ul>
+    </section>
+    <section class="section" id="problemas">
+      <h2>Incidencias y comprobaciones</h2>
+      <dl>
+        <dt><strong>No aparece una báscula al buscar</strong></dt><dd>Comprueba que está encendida, cerca del móvil y con Bluetooth y permisos activos. Para identificarla, enciéndela por separado y vuelve a buscar.</dd>
+        <dt><strong>La rueda aparece conectada pero no tiene peso</strong></dt><dd>Revisa si la app indica falta de calibración, una operación pendiente o pérdida de notificaciones. Comprueba qué rueda responde al cargar la plataforma. Una unidad conectada puede no estar enviando una lectura válida.</dd>
+        <dt><strong>Tara incompleta</strong></dt><dd>Comprueba qué rueda no confirmó. Revisa su conexión y la posición de la plataforma. Vuelve a tarar con las cuatro vacías y quietas.</dd>
+        <dt><strong>La lectura no vuelve al valor esperado</strong></dt><dd>Retira la carga y comprueba que la plataforma no roza. Repite con una masa conocida centrada y verifica el retorno a cero. Si la diferencia se repite, revisa el montaje y calibra la unidad.</dd>
+        <dt><strong>No aparece el total</strong></dt><dd>Comprueba el contador de ruedas con peso. Se necesitan cuatro lecturas válidas para mostrar el total real.</dd>
+      </dl>
+      <div class="panel"><h3>Comprobación de las cuatro unidades</h3><p>Usa la misma masa de referencia en cada plataforma, anota las cuatro lecturas y repite tras reiniciar. En una prueba anterior se documentaron las cuatro conexiones simultáneas y la tara conjunta en el Pixel. Sigue pendiente documentar la repetibilidad con las cuatro plataformas calibradas y el guardado real de una sesión.</p></div>
+    </section>
+  </main>
+  <footer class="wrap foot"><a href="index.html">Volver a RC SCALE PRO</a></footer>
+</body>
+</html>
