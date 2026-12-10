@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Manual de operaciones de RC SCALE PRO para Android 0.3.25: conexión Bluetooth, garaje, pesaje, calibración, ajuste e historial.">
+  <meta name="description" content="Manual de operaciones de RC SCALE PRO para Android 0.3.27: conexión Bluetooth, garaje, pesaje, calibración, ajuste e historial.">
   <title>Manual de operaciones de RC SCALE PRO | JACRC</title>
   <link rel="stylesheet" href="../estilos.css">
 </head>
@@ -14,7 +14,7 @@
   </div></header>
   <main class="wrap">
     <section class="section">
-      <p class="state">Android 0.3.25 · En periodo de pruebas</p>
+      <p class="state">Android 0.3.27 · En periodo de pruebas</p>
       <h1>Manual de operaciones de RC SCALE PRO</h1>
       <p>Guía para preparar las cuatro plataformas, conectarlas al móvil, calibrarlas y leer el reparto de pesos de un coche RC.</p>
       <div class="panel">
@@ -36,7 +36,7 @@
           <p>Colócalas en una superficie rígida, plana y nivelada, a la misma altura y sin que se toquen. Ajusta la separación al ancho y a la distancia entre ejes del coche. Déjalas vacías.</p>
           <p>Identifica cada posición mirando en el sentido de marcha del coche: DI es delantera izquierda, DD delantera derecha, TI trasera izquierda y TD trasera derecha.</p>
           <h3>2. Conecta y asigna cada báscula por Bluetooth</h3>
-          <p>Instala la <a href="index.html#archivos">app de pruebas 0.3.25</a>, activa Bluetooth y concede los permisos que solicite Android. En <strong>Pesaje</strong>, abre el icono Bluetooth, elige una rueda, enciende su báscula, pulsa <strong>Buscar básculas</strong> y selecciona su dirección. Repite con las cuatro posiciones. Puedes dejar encendidas las unidades ya asignadas.</p>
+          <p>Instala la <a href="index.html#archivos">app de pruebas 0.3.27</a>, activa Bluetooth y concede los permisos que solicite Android. En <strong>Pesaje</strong>, abre el icono Bluetooth, elige una rueda, enciende su báscula, pulsa <strong>Buscar básculas</strong> y selecciona su dirección. Repite con las cuatro posiciones. Puedes dejar encendidas las unidades ya asignadas.</p>
           <p>La app recuerda las asignaciones. Si tienes que cambiar una unidad de posición, usa <strong>Desconectar</strong> para liberar esa rueda.</p>
         </div>
         <figure><a href="../assets/rc-scale-cuatro-plataformas.jpg"><img src="../assets/rc-scale-cuatro-plataformas.jpg" alt="Las cuatro plataformas físicas colocadas sin carga" loading="lazy"></a><figcaption>Las cuatro básculas preparadas antes de colocar el coche.</figcaption></figure>
@@ -95,12 +95,14 @@
     <section class="section" id="ajuste">
       <h2>Ajuste</h2>
       <p>Con las básculas conectadas, <strong>Ajuste</strong> muestra las mismas lecturas Bluetooth que <strong>Pesaje</strong>. Usa las tarjetas de ejes, lados y diagonales para comprobar qué efecto ha tenido un cambio físico en el coche.</p>
+      <p>Con las cuatro básculas taradas y las lecturas estables, la app indica qué amortiguador cargar o descargar. El objetivo inicial para DI + TD es 50 %, con un margen de ±0,5 puntos porcentuales. Puedes cambiar ambos valores por coche.</p>
       <ol>
-        <li>Anota el peso inicial y el reparto con el vehículo listo para medir.</li>
-        <li>Haz un solo cambio de puesta a punto cada vez y devuelve el coche a las plataformas con la misma orientación.</li>
-        <li>Compara especialmente el cruzado <strong>DI + TD</strong> con tu objetivo y revisa cómo varían los pesos por rueda y por eje.</li>
+        <li>Levanta el coche por el chasis y retíralo de las básculas.</li>
+        <li>Con el coche fuera, cambia un poco la precarga de un solo amortiguador.</li>
+        <li>Centra las cuatro ruedas, baja el coche suavemente y déjalo asentarse sin presionar ninguna rueda.</li>
+        <li>Si estás dentro del objetivo, levanta y coloca el coche otra vez para comprobar que el cruzado se repite.</li>
       </ol>
-      <p>La orientación de precarga a partir de lecturas reales sigue en pruebas. <a href="../assets/rc-scale-ajuste-real.png">Ver la captura de Ajuste con lecturas reales</a>. La calibración de suspensión, la previsión de transferencia y el aprendizaje del asistente corresponden a la demostración.</p>
+      <p>Conserva la tara si las básculas siguen en su sitio y vuelven a cero al retirar el coche. <a href="../assets/rc-scale-ajuste-real.png">Ver una captura de Ajuste de la versión 0.3.25</a>.</p>
     </section>
     <section class="section" id="historial">
       <h2>Historial</h2>
