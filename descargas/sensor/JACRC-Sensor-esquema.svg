@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="675" viewBox="0 0 950 675"><style>text{font-family:Segoe UI,Arial,sans-serif;font-size:15px;fill:#172638}.title{font-size:29px;font-weight:700}.head{font-weight:700}.small{font-size:13px}rect{fill:#fff;stroke:#9aabbb;stroke-width:1.5}.bg{fill:#f6f9fc;stroke:none}.res,.bubble{fill:white;stroke:#344858;stroke-width:2}.wire{fill:none;stroke:#344858;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.a{stroke:#19815c}.b{stroke:#a46704}.c{stroke:#2864aa}.p{stroke:#b73838}.g{stroke:#222d38}circle{fill:#344858}</style><rect class="bg" width="950" height="675"/><text x="32" y="43" class="title">JACRC Sensor · Esquema de conexiones</text>
+<text x="32" y="73" class="">Prototipo con SN74HC14N · ESP32-C3 · Pixel por Bluetooth LE</text><text x="729" y="43" class="small">Revisión · 09/12/2026</text>
+<rect x="40" y="127" width="162" height="210" rx="7"/>
+<rect x="490" y="127" width="175" height="210" rx="7"/>
+<rect x="745" y="127" width="160" height="210" rx="7"/>
+<text x="53" y="155" class="head">Entrada del adaptador</text>
+<text x="511" y="155" class="head">SN74HC14N</text>
+<text x="765" y="155" class="head">ESP32-C3</text>
+<text x="54" y="200" class="">4  Hall A · verde</text>
+<path d="M202 195H224 M268 195H490" class="wire a"/>
+<rect x="224" y="187" width="44" height="16" class="res"/>
+<text x="223" y="182" class="small">10 kΩ</text>
+<circle cx="291" cy="195" r="4"/>
+<path d="M291 195v22h26 M361 217h39 M444 217h16" class="wire "/>
+<rect x="317" y="209" width="44" height="16" class="res"/>
+<text x="316" y="204" class="small">10 kΩ</text>
+<rect x="400" y="209" width="44" height="16" class="res"/>
+<text x="399" y="204" class="small">4,7 kΩ</text>
+<path d="M460 217v10m-9 0h18m-14 4h10m-7 4h4" class="wire "/>
+<text x="502" y="200" class="">1</text>
+<text x="639" y="200" class="">2</text>
+<path d="M535 183v24l43 -12z M588 195h32" class="wire "/>
+<circle cx="583" cy="195" r="5" class="bubble"/>
+<path d="M665 195H745" class="wire a"/>
+<text x="761" y="200" class="">GPIO5</text>
+<text x="54" y="255" class="">3  Hall B · amarillo</text>
+<path d="M202 250H224 M268 250H490" class="wire b"/>
+<rect x="224" y="242" width="44" height="16" class="res"/>
+<text x="223" y="237" class="small">10 kΩ</text>
+<circle cx="291" cy="250" r="4"/>
+<path d="M291 250v22h26 M361 272h39 M444 272h16" class="wire "/>
+<rect x="317" y="264" width="44" height="16" class="res"/>
+<text x="316" y="259" class="small">10 kΩ</text>
+<rect x="400" y="264" width="44" height="16" class="res"/>
+<text x="399" y="259" class="small">4,7 kΩ</text>
+<path d="M460 272v10m-9 0h18m-14 4h10m-7 4h4" class="wire "/>
+<text x="502" y="255" class="">3</text>
+<text x="639" y="255" class="">4</text>
+<path d="M535 238v24l43 -12z M588 250h32" class="wire "/>
+<circle cx="583" cy="250" r="5" class="bubble"/>
+<path d="M665 250H745" class="wire b"/>
+<text x="761" y="255" class="">GPIO6</text>
+<text x="54" y="310" class="">2  Hall C · azul</text>
+<path d="M202 305H224 M268 305H490" class="wire c"/>
+<rect x="224" y="297" width="44" height="16" class="res"/>
+<text x="223" y="292" class="small">10 kΩ</text>
+<circle cx="291" cy="305" r="4"/>
+<path d="M291 305v22h26 M361 327h39 M444 327h16" class="wire "/>
+<rect x="317" y="319" width="44" height="16" class="res"/>
+<text x="316" y="314" class="small">10 kΩ</text>
+<rect x="400" y="319" width="44" height="16" class="res"/>
+<text x="399" y="314" class="small">4,7 kΩ</text>
+<path d="M460 327v10m-9 0h18m-14 4h10m-7 4h4" class="wire "/>
+<text x="502" y="310" class="">5</text>
+<text x="639" y="310" class="">6</text>
+<path d="M535 293v24l43 -12z M588 305h32" class="wire "/>
+<circle cx="583" cy="305" r="5" class="bubble"/>
+<path d="M665 305H745" class="wire c"/>
+<text x="761" y="310" class="">GPIO7</text>
+<text x="54" y="326" class="">1  GND</text>
+<path d="M202 321h15v109h688" class="wire g"/>
+<path d="M575 337v93 M835 337v93" class="wire g"/>
+<circle cx="575" cy="430" r="4"/>
+<circle cx="835" cy="430" r="4"/>
+<text x="542" y="330" class="small">7 · GND</text>
+<text x="802" y="330" class="small">GND</text>
+<rect x="40" y="375" width="162" height="62" rx="7"/>
+<text x="54" y="398" class="head">DC/DC a 3,3 V</text>
+<text x="54" y="421" class="small">Entrada G2S · 7–8 V</text>
+<path d="M202 390h35v-34h637v-19 M615 356v-19" class="wire p"/>
+<circle cx="615" cy="356" r="4"/>
+<text x="258" y="350" class="small">+3,3 V</text>
+<text x="604" y="330" class="small">14</text>
+<text x="861" y="330" class="small">3V3</text>
+<path d="M202 430h15" class="wire g"/>
+<circle cx="217" cy="430" r="4"/>
+<path d="M691 356v25m-13 0h26m-26 8h26m-13 0v41" class="wire "/>
+<circle cx="691" cy="356" r="4"/>
+<circle cx="691" cy="430" r="4"/>
+<text x="708" y="391" class="small">100 nF</text>
+<text x="42" y="463" class="small">74HC14 · Entradas libres 9, 11 y 13 a GND. Salidas 8, 10 y 12 libres.</text>
+<rect x="40" y="485" width="865" height="164" rx="7"/>
+<text x="55" y="511" class="head">Conexión al motor</text>
+<text x="55" y="540" class="">En línea</text>
+<rect x="160" y="520" width="87" height="28" rx="7"/>
+<text x="183" y="540" class="">G2S</text>
+<path d="M247 534h73 M546 534h73" class="wire "/>
+<rect x="320" y="520" width="226" height="28" rx="7"/>
+<text x="333" y="540" class="">Adaptador · vías 1 a 6</text>
+<rect x="619" y="520" width="93" height="28" rx="7"/>
+<text x="635" y="540" class="">Motor</text>
+<text x="55" y="569" class="small">Del adaptador salen 1, 2, 3 y 4 hacia el comprobador. El rojo (6) lleva los 4,88 V al motor.</text>
+<text x="55" y="600" class="">Manual</text>
+<rect x="160" y="580" width="164" height="28" rx="7"/>
+<text x="174" y="600" class="">G2S encendido</text>
+<path d="M324 594h295" class="wire"/>
+<rect x="619" y="580" width="93" height="28" rx="7"/>
+<text x="635" y="600" class="">Motor</text>
+<text x="353" y="587" class="small">Pin 6 rojo · alimentación Hall del G2S</text>
+<text x="55" y="629" class="small">Usa el mismo adaptador en línea. Gira el motor a mano sin dar gas.</text></svg>

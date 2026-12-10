@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="690" viewBox="0 0 760 690">
+<rect width="760" height="690" fill="#f3f6f9"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#162637}.title{font-weight:bold;font-size:27px}.label{font-weight:bold;font-size:17px}.note{font-size:15px}.leader{fill:none;stroke:#718497;stroke-width:1.5}</style>
+<text x="35" y="46" class="title">JACRC Sensor · Encaje a ras</text>
+<text x="36" y="75" class="note">Sección ampliada de una pared con la tapa colocada</text>
+<path d="M70 155H109V335H160V385H70Z" fill="#282d35" stroke="#101720"/>
+<path d="M70 115H265V155H160V323H124V155H70Z" fill="#b9dbe9" stroke="#5b849a"/>
+<path class="leader" d="M70 115V385 M216 135H345 M145 245H345 M112 337H345"/>
+<text x="360" y="140" class="label">Tapa translúcida · techo de 2 mm</text>
+<text x="360" y="250" class="note">Reborde interior · entra 2,8 mm</text>
+<text x="360" y="342" class="note">Base negra · rebaje de 3 mm</text>
+<text x="70" y="410" class="note">Exterior a ras</text>
+<text x="360" y="410" class="note">Montada: 35 × 45 × 22 mm</text>
+<text x="35" y="472" class="label">Soportes de la PCB · vista superior</text>
+<rect x="37" y="494" width="136" height="164" fill="#fff" stroke="#718497" stroke-width="2"/>
+<rect x="45" y="502" width="120" height="148" fill="#e1eaf2" stroke="#718497"/>
+<g fill="#4a535e" stroke="#162637">
+<circle cx="52.5" cy="643" r="6"/><circle cx="150" cy="643" r="6"/><circle cx="157.5" cy="520" r="6"/>
+</g>
+<g fill="#fff">
+<circle cx="52.5" cy="643" r="2"/><circle cx="150" cy="643" r="2"/><circle cx="157.5" cy="520" r="2"/>
+</g>
+<text x="50" y="680" class="note">Frontal</text>
+<text x="208" y="520" class="note">Centros desde el lateral izquierdo y el frontal interiores</text>
+<text x="208" y="551" class="note">Delantero izquierdo · 2 × 2 mm</text>
+<text x="208" y="577" class="note">Delantero derecho · 28 × 2 mm</text>
+<text x="208" y="603" class="note">Trasero derecho · 30 × 37 mm</text>
+<text x="208" y="637" class="note">Altura 3 mm · agujeros guía Ø1,7 mm para M2</text>
+</svg>
