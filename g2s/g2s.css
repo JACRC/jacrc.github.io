@@ -1,0 +1,26 @@
+.g2s-library li {
+  margin-block: .8rem;
+}
+
+.g2s-screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+
+.g2s-screens figure {
+  width: min(100%, 19rem);
+  margin: 0 auto;
+}
+
+.g2s-screens a {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  overflow: hidden;
+}
+
+.g2s-screens figcaption {
+  text-align: center;
+}
