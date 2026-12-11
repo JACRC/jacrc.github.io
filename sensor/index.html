@@ -1,49 +1,39 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Comprueba los sensores Hall de un motor brushless y visualiza las tres trazas en Android.">
-  <title>JACRC Sensor | JACRC</title>
-  <link rel="stylesheet" href="../estilos.css">
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JACRC Sensor | JACRC</title><link rel="stylesheet" href="../estilos.css">
+<style>.evidencia{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem}.evidencia figure{margin:0}.evidencia img{width:100%;height:auto}.detail img{width:100%;height:auto}</style></head>
 <body>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a>
-  <nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="#archivos">Archivos</a></nav>
+<a class="brand" href="../index.html">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a>
+<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="index.html">JACRC Sensor</a><a href="index.html#archivos">Descargas</a></nav>
 </div></header>
 <main class="wrap">
-  <section class="section detail">
-    <div>
-      <p class="state">Prototipo · pruebas pendientes</p>
-      <h1>JACRC <em>Sensor</em></h1>
-      <p>El ESP32-C3 registra los cambios de los sensores Hall A, B y C y envía la captura por Bluetooth LE. La app Android dibuja las tres trazas en la misma escala de tiempo.</p>
-      <p>El montaje de referencia utiliza un Hobbywing XeRun XR10 Pro G2S y un motor sensorizado de 5,5T. La aplicación se ha instalado y abierto en un Pixel 7 Pro. La captura con el montaje completo queda por verificar.</p>
-    </div>
-    <figure>
-      <a href="../assets/jacrc-sensor-caja.svg"><img src="../assets/jacrc-sensor-caja.svg" alt="Sección del encaje y vista superior de los soportes de la caja JACRC Sensor"></a>
-      <figcaption>Caja en dos piezas de PLA, con tapa translúcida encajada a ras.</figcaption>
-    </figure>
-  </section>
-  <section class="section"><div class="panel">
-    <h2>Cómo se usa</h2>
-    <p>El comprobador se instala en línea con el cable de sensores. El G2S alimenta los Hall y un convertidor DC/DC de 3,3 V alimenta el comprobador.</p>
-    <ul>
-      <li><strong>A mano · 4 s.</strong> Con el G2S encendido, gira el eje a mano sin dar gas.</li>
-      <li><strong>En marcha · 250 ms.</strong> Captura las conmutaciones con el motor movido por el variador.</li>
-    </ul>
-    <p>La gráfica permite ampliar las trazas y buscar canales fijos, pulsos ausentes o cortes al mover el cable. La captura representa los estados digitales de los Hall.</p>
-  </div></section>
-  <section class="section" id="archivos"><div class="panel">
-    <h2>Archivos del prototipo</h2>
-    <p>El ZIP incluye el APK, las fuentes Android, el firmware para ESP32-C3, el esquema y los archivos STL y OpenSCAD de la caja. La cavidad mide 32 × 42 × 18 mm. La base tiene dos aberturas frontales y tres soportes M2 para la PCB.</p>
-    <div class="actions">
-      <a class="button" href="../descargas/sensor/JACRC_Sensor_0.2.apk" download>App Android 0.2 <small>APK</small></a>
-      <a class="button secondary" href="../descargas/sensor/JACRC-Sensor-archivos.zip" download>Archivos del proyecto <small>ZIP</small></a>
-      <a class="textlink" href="../descargas/sensor/JACRC-Sensor-esquema.svg">Ver esquema eléctrico →</a>
-    </div>
-  </div></section>
-</main>
-<footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer>
-</body>
-</html>
+
+<section class="section detail">
+<div><p class="state">Probado en banco · Android 0.13</p>
+<h1>JACRC <em>Sensor</em></h1>
+<p>Comprueba las tres señales Hall de un motor brushless sensorizado. El ESP32-C3 registra los cambios en línea con el cable del motor y los envía por Bluetooth LE a la app Android.</p>
+<p>Puedes girar el motor a mano, capturar una ventana corta en marcha o ver las tres trazas en directo con las RPM actuales y el máximo de la sesión.</p>
+<div class="actions"><a class="button" href="manual.html">Manual de montaje y uso</a><a class="button secondary" href="#archivos">Descargar archivos</a></div>
+</div>
+<figure><a href="../assets/sensor/montaje.jpg"><img src="../assets/sensor/montaje.jpg" alt="JACRC Sensor conectado al motor y al variador en el chasis RC"></a><figcaption>Montaje de prueba con un Hobbywing XeRun XR10 Pro G2S y un motor XeRun V10 G3 5,5T.</figcaption></figure>
+</section>
+<section class="section"><div class="panel">
+<h2>Pruebas en banco</h2>
+<p>Una captura mostró las tres señales, 1.344 transiciones y cero fallos de secuencia. En otra prueba, el modo directo conservó el máximo registrado al detener la visualización.</p>
+<div class="evidencia">
+<figure><a href="../assets/sensor/caja-conectada.jpg"><img src="../assets/sensor/caja-conectada.jpg" alt="Caja negra con tapa translúcida, inscripción y los dos conectores"></a><figcaption>Caja impresa en PLA con los dos conectores accesibles por el frontal.</figcaption></figure>
+<figure><a href="../assets/sensor/captura-hall.png"><img src="../assets/sensor/captura-hall.png" alt="Captura en el Pixel con las trazas Hall A, B y C y 10.070 rpm"></a><figcaption>Captura ampliada. La app indicó 10.070 rpm y mostró los cambios de cada canal.</figcaption></figure>
+<figure><a href="../assets/sensor/directo-detenido.png"><img src="../assets/sensor/directo-detenido.png" alt="Vista de directo detenido con un máximo registrado de 44.313 rpm"></a><figcaption>Directo detenido. La app conservó 44.313 rpm como máximo de esa sesión, sin contraste con tacómetro.</figcaption></figure>
+</div></div></section>
+<section class="section" id="archivos"><div class="panel">
+<h2>Descargas</h2>
+<p>El paquete incluye la aplicación, el firmware, los esquemas, los modelos 3D y el manual. La app requiere Android 13 o posterior.</p>
+<div class="actions">
+<a class="button" href="../descargas/sensor/JACRC-Sensor-manual.pdf" download>Manual del proyecto <small>PDF</small></a>
+<a class="button secondary" href="../descargas/sensor/JACRC-Sensor-archivos.zip" download>Archivos del proyecto <small>ZIP</small></a>
+<a class="button secondary" href="../descargas/sensor/JACRC_Sensor_0.13.apk" download>App Android 0.13 <small>APK</small></a>
+</div><p><a class="textlink" href="../descargas/sensor/JACRC-Sensor-esquema.svg">Esquema eléctrico</a> · <a class="textlink" href="../descargas/sensor/JACRC-Sensor-pinout.svg">Pinout del cable Hall</a></p>
+</div></section>
+</main><footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer></body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de JACRC Sensor | JACRC</title><link rel="stylesheet" href="../estilos.css">
+<style>
+.manual{max-width:980px}.manual .sheet{margin:2rem 0}.manual img{max-width:100%;height:auto}.manual table{border-collapse:collapse;width:100%;margin:1rem 0}.manual :is(td,th){border-bottom:1px solid #8797a6;text-align:left;padding:.45rem}.manual figure{margin:1rem 0}.manual figcaption{font-size:.9em}.manual .shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.shots img{max-height:530px}.manual .drawing img{background:#fff}.manual .cover img{width:100%;max-height:560px;object-fit:contain}
+@page{size:A4;margin:13mm 15mm}
+@media print{body{background:#fff!important;color:#172737!important;font:10.5pt/1.32 Arial,sans-serif}.top,.foot,.screen-only{display:none!important}.manual{width:auto;max-width:none;margin:0;padding:0}.manual .sheet{margin:0;break-before:page}.manual .sheet:first-child{break-before:auto}.manual h1{font-size:30pt;line-height:1.1;margin:.3em 0}.manual h2{font-size:19pt;margin:.35em 0}.manual h3{font-size:13pt;margin:.65em 0 .25em}.manual p,.manual ul,.manual ol{margin:.45em 0}.manual :is(h1,h2,h3,figcaption,a,li,td,th,strong,p,code){color:inherit!important}.manual figure{break-inside:avoid}.manual table{margin:.5em 0}.manual :is(th,td){padding:.23em}.manual .cover img{max-height:122mm}.manual .drawing img{max-height:100mm;object-fit:contain}.manual .shots img{height:104mm;width:auto}.manual .shots{grid-template-columns:1fr 1fr}.manual figcaption{margin-top:.25em}}
+</style></head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a>
+<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="index.html">JACRC Sensor</a><a href="index.html#archivos">Descargas</a></nav>
+</div></header>
+<main class="wrap manual">
+
+<section class="sheet">
+<p>JACRC · Manual de montaje y uso · Diciembre de 2026</p>
+<h1>JACRC Sensor</h1>
+<p>Comprobador de sensores Hall para motores RC brushless sensorizados. Incluye electrónica de lectura, firmware para ESP32-C3, aplicación Android 0.13 y caja imprimible en PLA.</p>
+<figure class="cover"><img src="../assets/sensor/montaje.jpg" alt="Montaje de banco del JACRC Sensor conectado al coche RC"><figcaption>Montaje de referencia con variador Hobbywing XeRun XR10 Pro G2S y motor XeRun V10 G3 5,5T.</figcaption></figure>
+<h2>Qué mide</h2>
+<p>El comprobador registra cuándo cada canal Hall cambia entre 0 y 1. La app muestra las tres señales en una escala común y permite inspeccionar la secuencia, estimar las RPM a partir de los polos del rotor y comparar capturas con un patrón guardado. Para medir amplitud, ruido analógico o avance respecto a la conmutación del variador hace falta instrumentación y una referencia adicional.</p>
+<p class="screen-only"><a href="../descargas/sensor/JACRC-Sensor-manual.pdf">Descargar PDF</a> · <a href="index.html#archivos">Descargas del proyecto</a></p>
+</section>
+
+<section class="sheet">
+<h2>1. Electrónica y cableado</h2>
+<p>Material del montaje de referencia. ESP32-C3, SN74HC14N DIP-14, condensador cerámico de 100 nF, convertidor DC/DC de 7–8 V a 3,3 V, PCB, dos conectores Hall de seis vías tipo JST-ZH de paso 1,5 mm, conector de alimentación tipo Dupont y tornillos M2.</p>
+<figure class="drawing"><a href="../descargas/sensor/JACRC-Sensor-esquema.svg"><img src="../descargas/sensor/JACRC-Sensor-esquema.svg" alt="Esquema eléctrico del comprobador Hall sin divisores resistivos"></a><figcaption>Esquema final sin divisores en las tres señales Hall.</figcaption></figure>
+<table><thead><tr><th>Canal</th><th>Cable del montaje</th><th>SN74HC14N<br>Entrada → salida</th><th>ESP32-C3</th></tr></thead><tbody>
+<tr><td>A</td><td>Verde · pin 4</td><td>1 → 2</td><td>GPIO5</td></tr>
+<tr><td>B</td><td>Amarillo · pin 3</td><td>3 → 4</td><td>GPIO6</td></tr>
+<tr><td>C</td><td>Azul · pin 2</td><td>5 → 6</td><td>GPIO7</td></tr>
+</tbody></table>
+<p>El pin 14 del integrado va a 3,3 V y el pin 7 a GND. Coloca el condensador de 100 nF entre ambos, cerca del integrado. Las entradas libres 9, 11 y 13 van a GND. Las salidas libres 8, 10 y 12 quedan abiertas. El firmware compensa la inversión de las tres puertas.</p>
+<p>Conecta el ramal Hall en línea conservando las seis vías pin a pin. Con el rojo a la izquierda según el <a href="../descargas/sensor/JACRC-Sensor-pinout.svg">dibujo del pinout</a>, el orden del montaje es rojo (6, alimentación Hall), blanco (5, temperatura), verde (4, A), amarillo (3, B), azul (2, C) y negro (1, GND). Comprueba la numeración y continuidad si usas otro cable.</p>
+<p>El G2S alimenta los Hall por su propio cable. La alimentación del comprobador llega por el convertidor DC/DC y comparte GND con el ramal Hall. Antes de unir las señales al 74HC14, comprueba los niveles en cada entrada. En este montaje se midieron hasta 3,2 V de señal, y cerca de 4,88 V en la alimentación Hall. Para usar la conexión directa, las señales deben quedar entre GND y 3,3 V.</p>
+</section>
+
+<section class="sheet">
+<h2>2. Caja e instalación</h2>
+<p>Base alta en PLA negro y tapa fina en PLA translúcido. El reborde interior de la tapa encaja en el alojamiento de la base y deja las caras exteriores a ras. La cavidad nominal mide 32 × 44 × 18 mm y el exterior mide 35 × 47 × 22 mm. Las paredes laterales son de 1,5 mm y el suelo y el techo de 2 mm.</p>
+<figure class="drawing"><img src="../assets/jacrc-sensor-caja.svg" alt="Vista técnica de la caja y posición de los soportes"><figcaption>Vistas de la caja y su encaje interior.</figcaption></figure>
+<ul>
+<li>Abertura para los conectores blancos de 11 × 8 mm, con el borde inferior a 6 mm del suelo y el derecho a 5 mm de la pared interior derecha.</li>
+<li>Abertura para Dupont de 8 × 3 mm, con el borde inferior a 7 mm del suelo y 3 mm de separación horizontal respecto al hueco blanco.</li>
+<li>Tres soportes de PCB de 3 mm de altura. Sus centros están en (2, 2), (28, 2) y (30, 37) mm, medidos desde las paredes interiores izquierda y frontal en vista superior, con el frontal de los conectores delante. Los taladros piloto de 1,7 mm son para tornillos M2.</li>
+</ul>
+<p>Imprime la base con el suelo hacia la cama. Para la tapa bicolor usa el 3MF o importa juntos, sin recentrarlos por separado, los dos STL bicolor. Asigna PLA negro a las letras y al símbolo Bluetooth, y translúcido a la tapa. Coloca la cara exterior hacia la cama. La inscripción tiene 0,6 mm de profundidad y queda a ras de la superficie.</p>
+<p>Comprueba en seco el encaje de la tapa y el acceso de ambos enchufes. Monta la PCB desde arriba y atorníllala antes de pegar la tapa. Comprueba el funcionamiento antes de cerrar.</p>
+</section>
+
+<section class="sheet">
+<h2>3. Firmware, aplicación y pruebas</h2>
+<h3>Instalación</h3>
+<ol>
+<li>En Arduino IDE, abre <code>JACRC_Sensor/JACRC_Sensor.ino</code>, selecciona <strong>ESP32C3 Dev Module</strong> y activa <strong>USB CDC On Boot</strong>. El paquete incluye el binario combinado, que también puede grabarse en la dirección <code>0x0</code> con una herramienta de flasheo para ESP32-C3. Mantén desconectada la alimentación del variador durante la programación por USB.</li>
+<li>Instala el APK 0.13 en Android 13 o posterior. Si Android lo solicita, permite la instalación desde la aplicación que abre el APK y concede a JACRC Sensor el permiso de dispositivos cercanos para Bluetooth.</li>
+<li>Conecta el ramal Hall y la alimentación con el variador apagado. Enciende el G2S, abre JACRC Sensor y conecta al módulo desde la app. Introduce el número total de polos del rotor. El motor de la prueba se configuró con 2 polos.</li>
+</ol>
+<h3>Modos de lectura</h3>
+<ul>
+<li><strong>A mano · 4 s.</strong> Gira el eje sin accionar el acelerador. La vista preliminar se actualiza durante la prueba y la captura final permite ampliar los flancos.</li>
+<li><strong>En marcha · 250 ms.</strong> Registra un cuarto de segundo de señal. La transferencia Bluetooth y el dibujo requieren tiempo adicional. Usa <strong>Duración…</strong> para elegir la ventana entre 0,05 y 30 s. La memoria admite hasta 4.096 cambios y la app identifica capturas parciales.</li>
+<li><strong>En directo.</strong> Actualiza las trazas mientras llegan datos. Las RPM requieren un ciclo válido. Al pulsar <strong>Detener</strong>, se conserva la última gráfica dibujada y el máximo registrado de la sesión. Para inspeccionar flancos rápidos con mayor precisión, usa una captura.</li>
+<li><strong>Guardar patrón.</strong> Guarda una captura estable para comparar el reparto de los intervalos entre flancos. La comparación requiere al menos tres ciclos completos y secuencias estables en ambas capturas. Usa el mismo motor y configuración para que la comparación sea interpretable.</li>
+</ul>
+<h3>Si la gráfica queda fija</h3>
+<p>Gira el eje con el variador encendido y el acelerador en reposo. Si persiste «sin ninguna transición», comprueba los 3,3 V, la masa común y el cable Hall. Con el eje parado en distintas posiciones, mide primero la entrada del 74HC14 y luego su salida correspondiente. Si la entrada cambia y la salida permanece fija, revisa los niveles de señal, la alimentación y la conexión de esa puerta. El esquema publicado refleja la retirada de los divisores que reducían el nivel alto del montaje inicial.</p>
+<p>Si la velocidad parece errónea, verifica el número de polos y comprueba la secuencia con una captura corta. Un guion indica que la app carece de una lectura reciente válida.</p>
+</section>
+
+<section class="sheet">
+<h2>4. Resultados del montaje de referencia</h2>
+<div class="shots">
+<figure><img src="../assets/sensor/captura-hall.png" alt="Gráfica con tres señales Hall y 10.070 rpm"><figcaption>Captura ampliada de las tres señales Hall.</figcaption></figure>
+<figure><img src="../assets/sensor/directo-detenido.png" alt="Modo directo detenido con el máximo de 44.313 rpm conservado"><figcaption>Último estado recibido al detener el directo.</figcaption></figure>
+</div>
+<p>En la primera captura, la app mostró <strong>10.070 rpm</strong>, <strong>1.344 cambios</strong> (456 en A, 440 en B y 448 en C) y <strong>cero fallos de secuencia</strong>. El indicador «sentido variable» corresponde al análisis del intervalo completo.</p>
+<p>En la prueba de directo, el máximo mostrado al detener la sesión fue <strong>44.313 rpm</strong>. Son resultados de la app en el montaje de banco. La velocidad queda pendiente de contraste con un tacómetro externo.</p>
+<h3>Archivos del proyecto</h3>
+<p>El ZIP incluye el esquema y el pinout, el código Arduino y su binario, el APK y el código Android, los modelos STL, 3MF y OpenSCAD, este manual y las imágenes de las pruebas.</p>
+</section>
+</main><footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer></body></html>

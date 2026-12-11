@@ -10,10 +10,10 @@
 <text x="360" y="250" class="note">Reborde interior · entra 2,8 mm</text>
 <text x="360" y="342" class="note">Base negra · rebaje de 3 mm</text>
 <text x="70" y="410" class="note">Exterior a ras</text>
-<text x="360" y="410" class="note">Montada: 35 × 45 × 22 mm</text>
+<text x="360" y="410" class="note">Montada: 35 × 47 × 22 mm</text>
 <text x="35" y="472" class="label">Soportes de la PCB · vista superior</text>
-<rect x="37" y="494" width="136" height="164" fill="#fff" stroke="#718497" stroke-width="2"/>
-<rect x="45" y="502" width="120" height="148" fill="#e1eaf2" stroke="#718497"/>
+<rect x="37" y="487" width="136" height="171" fill="#fff" stroke="#718497" stroke-width="2"/>
+<rect x="45" y="495" width="120" height="155" fill="#e1eaf2" stroke="#718497"/>
 <g fill="#4a535e" stroke="#162637">
 <circle cx="52.5" cy="643" r="6"/><circle cx="150" cy="643" r="6"/><circle cx="157.5" cy="520" r="6"/>
 </g>
