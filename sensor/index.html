@@ -16,13 +16,44 @@
 <h1>JACRC <em>Sensor</em></h1>
 <p>Comprueba las tres señales Hall de un motor brushless sensorizado. El ESP32-C3 registra los cambios en línea con el cable del motor y los envía por Bluetooth LE a la app Android.</p>
 <p>Puedes girar el motor a mano, capturar una ventana corta en marcha o ver las tres trazas en directo con las RPM actuales y el máximo de la sesión.</p>
-<div class="actions"><a class="button" href="../descargas/sensor/JACRC-Sensor-manual.pdf" download>Manual del proyecto <small>PDF</small></a><a class="button secondary" href="../descargas/sensor/JACRC-Sensor-archivos.zip" download>Archivos del proyecto <small>ZIP</small></a></div>
+<div class="actions"><a class="button" href="manual.html">Montaje y manual técnico →</a><a class="button secondary" href="#archivos">Ver descargas</a></div>
 </div>
 <figure><a href="../assets/sensor/montaje.jpg"><img src="../assets/sensor/montaje.jpg?v=20261211" width="1500" height="1129" alt="JACRC Sensor conectado al motor y al variador en el chasis RC"></a><figcaption>Montaje de prueba con un Hobbywing XeRun XR10 Pro G2S y un motor XeRun V10 G3 5,5T.</figcaption></figure>
 </section>
 <section class="section"><div class="panel">
+<h2>Qué puedes comprobar</h2>
+<p>Los tres sensores Hall indican al variador en qué sector del giro está el rotor. En la app, cada canal aparece por separado. Puedes seguir el orden de los flancos, ver si las tres señales cambian al girar y localizar cortes intermitentes en el cable.</p>
+<ul>
+<li><strong>Un canal se queda fijo.</strong> Gira el eje despacio y comprueba si los otros dos siguen cambiando. Si uno permanece fijo durante varias vueltas, revisa su hilo y conector antes de atribuir el fallo al motor.</li>
+<li><strong>Los cambios aparecen al mover el mazo.</strong> Con el coche en reposo y sin dar gas, usa una captura manual mientras giras el eje y flexionas suavemente el cable. Puedes repetirla para comprobar si el fallo se reproduce.</li>
+<li><strong>Quieres comparar dos pruebas.</strong> Guarda como patrón una captura estable. Repite con el mismo motor y configuración para comparar la secuencia y el reparto de los intervalos entre flancos.</li>
+</ul>
+</div></section>
+
+<section class="section"><div class="panel">
+<h2>Cómo hacer la primera prueba</h2>
+<ol>
+<li>Con el variador apagado, intercala el comprobador en el cable Hall entre el motor y el G2S, y conecta la alimentación del módulo según el manual.</li>
+<li>Enciende el G2S y conecta JACRC Sensor desde la app por Bluetooth. Selecciona el número de polos de tu rotor para que la app calcule las RPM a partir de las señales.</li>
+<li>Pulsa <strong>A mano · 4 s</strong> y gira el eje sin dar gas. Comprueba que A, B y C cambian y amplía la gráfica para ver el orden de los flancos.</li>
+</ol>
+<h3>Modos de captura</h3>
+<ul>
+<li><strong>A mano · 4 s.</strong> Muestra una vista preliminar mientras giras el eje y conserva la captura final para ampliarla.</li>
+<li><strong>En marcha · 250 ms.</strong> Registra un cuarto de segundo mientras gira el motor. La transferencia Bluetooth se completa después de esa ventana. Puedes elegir otro tiempo en <strong>Duración…</strong>.</li>
+<li><strong>En directo.</strong> Actualiza las trazas y muestra las RPM actuales y el máximo. Al pulsar <strong>Detener</strong>, queda visible la última gráfica recibida y el máximo registrado durante la sesión.</li>
+</ul>
+</div></section>
+
+<section class="section"><div class="panel">
+<h2>Electrónica y caja</h2>
+<p>El ESP32-C3 recibe las tres señales a través de un 74HC14 alimentado a 3,3 V. Un convertidor DC/DC proporciona los 3,3 V del comprobador. El esquema publicado recoge el montaje probado, con las entradas Hall conectadas sin divisores resistivos tras comprobar sus niveles.</p>
+<p>La base negra aloja la PCB sobre tres soportes M2. La tapa translúcida encaja a ras, con el símbolo Bluetooth y la inscripción integrados en la superficie. Los dos conectores quedan accesibles desde el frontal.</p>
+<p><a class="textlink" href="manual.html">Ver esquema, pinout, cotas y montaje paso a paso →</a></p>
+</div></section>
+<section class="section"><div class="panel">
 <h2>Pruebas en banco</h2>
-<p>Una captura mostró las tres señales, 1.344 transiciones y cero fallos de secuencia. En otra prueba, el modo directo conservó el máximo registrado al detener la visualización.</p>
+<p>Una captura mostró las tres señales, 1.344 transiciones y cero fallos de secuencia. En otra prueba, el modo directo conservó el máximo registrado al detener la visualización. La app obtiene las RPM a partir de los flancos y del número de polos seleccionado. Las lecturas de banco quedan pendientes de contraste con un tacómetro.</p>
 <div class="evidencia">
 <figure><a href="../assets/sensor/caja-conectada.jpg"><img src="../assets/sensor/caja-conectada.jpg" alt="Caja negra con tapa translúcida, inscripción y los dos conectores"></a><figcaption>Caja impresa en PLA con los dos conectores accesibles por el frontal.</figcaption></figure>
 <figure><a href="../assets/sensor/captura-hall.png"><img src="../assets/sensor/captura-hall.png" alt="Captura en el Pixel con las trazas Hall A, B y C y 10.070 rpm"></a><figcaption>Captura ampliada. La app indicó 10.070 rpm y mostró los cambios de cada canal.</figcaption></figure>
