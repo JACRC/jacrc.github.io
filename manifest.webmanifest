@@ -1,0 +1,32 @@
+{
+  "id": "/jacrc-web",
+  "name": "JACRC",
+  "short_name": "JACRC",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#08131c",
+  "background_color": "#08131c",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/assets/icons/jacrc-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/jacrc-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/jacrc-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
