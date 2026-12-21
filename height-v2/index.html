@@ -2,7 +2,26 @@
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Próximamente: segunda generación del medidor de altura del chasis JACRC.">
-<title>Medidor de altura V2 · Próximamente | JACRC</title><link rel="icon" href="../assets/icons/jacrc-192.png"><link rel="stylesheet" href="../estilos.css"></head>
+<title>Medidor de altura V2 · Próximamente | JACRC</title><link rel="icon" href="../assets/icons/jacrc-192.png"><link rel="stylesheet" href="../estilos.css"><style>
+/* Estilos únicamente para la comparación de Height V2 */
+.height-compare .compare-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1rem 0 0;overflow-wrap:break-word}
+.height-compare .compare-table th,.height-compare .compare-table td{padding:.75rem .65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.height-compare .compare-table thead th{color:var(--text);background:var(--bg)}
+.height-compare .compare-table tbody th{font-weight:650;color:var(--text)}
+.height-compare .compare-table td{color:var(--muted)}
+.height-compare .compare-table tbody tr:last-child>*{border-bottom:0}
+.height-compare .compare-table td:last-child,.height-compare .compare-table thead th:last-child{background:rgba(255,73,79,.065)}
+.height-compare .size-layout{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:center}
+.height-compare .size-diagram{display:block;width:100%;height:auto;max-width:620px;margin-inline:auto}
+.height-compare .size-number{font-style:italic;line-height:1;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;color:var(--red);margin:0 0 .4rem}
+.height-compare .size-note{font-size:.86rem;color:var(--muted)}
+.height-compare .size-table th,.height-compare .size-table td{font-variant-numeric:tabular-nums}
+.height-compare .size-table th:first-child{width:33%}
+.height-compare .size-table th:not(:first-child){width:22.33%}
+@media(max-width:850px){.height-compare .size-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.height-compare .compare-table{font-size:.875rem;line-height:1.35}.height-compare .compare-table th,.height-compare .compare-table td{padding:.65rem .32rem}.height-compare .size-table{font-size:.78rem}.height-compare .size-table th,.height-compare .size-table td{padding:.55rem .24rem}.height-compare .features th:first-child{width:31%}.height-compare .features th:not(:first-child){width:34.5%}}
+</style>
+</head>
 <body>
 <header class="top"><div class="wrap bar"><a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a><nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#descargas">Descargas</a></nav></div></header>
 <main class="wrap">
@@ -15,6 +34,81 @@
 <a class="textlink" href="../index.html#height-v2">← Volver a proyectos</a>
 </div>
 <figure><img src="../assets/medidor-altura-v2-cad.png" width="850" height="650" alt="Render CAD del prototipo JACRC Height V2, con palpador, conmutador lateral y puerto USB" style="background:#fafafa"><figcaption>Vista CAD del prototipo en desarrollo. Diseño sujeto a cambios.</figcaption></figure>
+</section>
+<section class="section height-compare" id="comparativa">
+<div class="panel">
+<h2>Comparativa V1 / V2</h2>
+<p>La V2 conserva el principio de palpación ascendente de la primera versión y rediseña la electrónica y el conjunto mecánico.</p>
+<table class="compare-table features">
+<thead><tr><th scope="col">Característica</th><th scope="col">JACRC V1</th><th scope="col">JACRC V2</th></tr></thead>
+<tbody><tr><th scope="row">Principio de medición</th><td>Potenciómetro</td><td>Sensor magnético AS5600</td></tr>
+<tr><th scope="row">Lectura del sensor</th><td>Analógica</td><td>Digital mediante I²C</td></tr>
+<tr><th scope="row">Resolución del sensor</th><td>ADC de 12 bits</td><td>12 bits (4096 posiciones por vuelta; 0,088° por paso)</td></tr>
+<tr><th scope="row">Desgaste del sensor</th><td>Contacto mecánico interno</td><td>Sensor sin contacto</td></tr>
+<tr><th scope="row">Microcontrolador</th><td>ESP32-C3 Super Mini</td><td>ESP32-C3 Super Mini</td></tr>
+<tr><th scope="row">Visualización</th><td>Pantalla OLED integrada</td><td>Teléfono móvil</td></tr>
+<tr><th scope="row">Comunicación Bluetooth</th><td>No</td><td>BLE</td></tr>
+<tr><th scope="row">Alimentación</th><td>3 pilas AAA</td><td>LiPo de 3,7 V, 250 mAh</td></tr>
+<tr><th scope="row">Batería recargable integrada</th><td>No</td><td>Sí</td></tr>
+<tr><th scope="row">Sistema de carga</th><td>Sin cargador integrado</td><td>TP4056 integrado</td></tr>
+<tr><th scope="row">Conector USB-C exterior</th><td>Sin acceso exterior de carga</td><td>Carga y programación</td></tr>
+<tr><th scope="row">Palpador</th><td>Integrado en la polea</td><td>Integrado en la polea</td></tr>
+<tr><th scope="row">Eje de giro</th><td>Asociado al potenciómetro</td><td>Acero inoxidable Ø4 mm</td></tr>
+<tr><th scope="row">Apoyo del eje</th><td>Potenciómetro</td><td>Dos rodamientos de precisión</td></tr>
+<tr><th scope="row">Sistema de recuperación</th><td>Muelle helicoidal de tracción</td><td>Resorte espiral impreso en 3D</td></tr>
+<tr><th scope="row">Sentido de palpación</th><td>Ascendente</td><td>Ascendente</td></tr>
+<tr><th scope="row">Construcción mecánica</th><td>Convencional</td><td>Módulo monobloque independiente</td></tr>
+<tr><th scope="row">Calibración</th><td>Pulsadores y pantalla (2,5; 10; 20 y 30 mm)</td><td>Prevista desde el móvil</td></tr>
+<tr><th scope="row">Dimensiones nominales de la carcasa</th><td>101,5 × 41 × 28 mm</td><td>61 × 32 × 21 mm</td></tr>
+<tr><th scope="row">Longitud del palpador</th><td>80 mm</td><td>≈50 mm</td></tr>
+<tr><th scope="row">Integración con JACRC Setup</th><td>No</td><td>Prevista</td></tr>
+<tr><th scope="row">Actualización del firmware</th><td>Por USB</td><td>Por USB-C</td></tr>
+<tr><th scope="row">Estado del proyecto</th><td>Terminado y operativo</td><td>En desarrollo</td></tr></tbody>
+</table>
+<p class="size-note">La resolución angular del sensor y los bits del ADC no equivalen a exactitud de medida en milímetros. La precisión, repetibilidad y autonomía de la V2 están pendientes de validación experimental.</p>
+</div>
+</section>
+<section class="section height-compare" id="dimensiones">
+<div class="panel">
+<h2>Comparación de tamaño</h2>
+<div class="size-layout">
+<figure style="margin:0">
+<svg class="size-diagram" viewBox="0 0 360 328" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sizeTitle sizeDesc">
+<title id="sizeTitle">Carcasas V1 y V2 a la misma escala</title>
+<desc id="sizeDesc">Superposición de la planta y la vista lateral de las envolventes. V1: 101,5 por 41 por 28 milímetros. V2: 61 por 32 por 21 milímetros.</desc>
+<g font-family="system-ui,sans-serif" fill="#f7f7fa">
+<text x="23" y="16" font-size="12" font-weight="700">Vista superior</text>
+<rect x="23" y="26" width="304.5" height="123" rx="8" fill="#64748b" fill-opacity=".26" stroke="#a8b4c6" stroke-width="1.5"/>
+<text x="317" y="44" text-anchor="end" font-size="11" font-weight="700">V1 · 101,5 × 41 mm</text>
+<rect x="23" y="53" width="183" height="96" rx="8" fill="#ff494f" fill-opacity=".27" stroke="#ff494f" stroke-width="1.8"/>
+<text x="114.5" y="99" text-anchor="middle" font-size="15" font-weight="800">V2</text>
+<text x="114.5" y="116" text-anchor="middle" font-size="11">61 × 32 mm</text>
+<path d="M23 157 V164 M327.5 157 V164 M23 160.5 H327.5" fill="none" stroke="#c0c6d1" stroke-width="1"/>
+<text x="175.25" y="176" text-anchor="middle" font-size="10">101,5 mm</text>
+<text x="23" y="203" font-size="12" font-weight="700">Vista lateral</text>
+<rect x="23" y="216" width="304.5" height="84" rx="5" fill="#64748b" fill-opacity=".26" stroke="#a8b4c6" stroke-width="1.5"/>
+<text x="317" y="234" text-anchor="end" font-size="11" font-weight="700">V1 · 28 mm de alto</text>
+<rect x="23" y="237" width="183" height="63" rx="5" fill="#ff494f" fill-opacity=".27" stroke="#ff494f" stroke-width="1.8"/>
+<text x="114.5" y="265" text-anchor="middle" font-size="13" font-weight="800">V2 · 21 mm de alto</text>
+<path d="M23 308 V315 M206 308 V315 M23 311.5 H206" fill="none" stroke="#ffb3b5" stroke-width="1"/>
+<text x="114.5" y="326" text-anchor="middle" font-size="10">61 mm</text>
+</g></svg>
+<figcaption class="size-note">Ambas versiones a la misma escala y con la misma referencia de apoyo. No incluye el palpador ni los salientes.</figcaption>
+</figure>
+<div>
+<p class="size-number">−64,8 %</p>
+<p style="margin:0 0 1rem;font-weight:700">de volumen envolvente nominal</p>
+<table class="compare-table size-table">
+<thead><tr><th scope="col">Medida</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">Reducción</th></tr></thead>
+<tbody>
+<tr><th scope="row">Longitud<br><small>mm</small></th><td>101,5</td><td>61</td><td>39,9 %</td></tr>
+<tr><th scope="row">Anchura<br><small>mm</small></th><td>41</td><td>32</td><td>22,0 %</td></tr>
+<tr><th scope="row">Altura<br><small>mm</small></th><td>28</td><td>21</td><td>25,0 %</td></tr>
+<tr><th scope="row">Volumen<br><small>cm³</small></th><td>116,52</td><td>40,99</td><td>64,8 %</td></tr>
+<tr><th scope="row">Palpador<br><small>mm</small></th><td>80</td><td>≈50</td><td>≈37,5 %</td></tr>
+</tbody></table>
+<p class="size-note">V1: cotas del cuerpo M14 según su expediente técnico. V2: cotas nominales de la caja cerrada del CAD V2.22, pendientes de validación física. Volúmenes calculados como largo × ancho × alto, no volumen de material.</p>
+</div></div></div>
 </section>
 </main><footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer>
 </body></html>
