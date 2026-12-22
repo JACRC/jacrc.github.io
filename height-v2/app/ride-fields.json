@@ -1,0 +1,58 @@
+{
+  "XRAY:XB2:2024": {
+    "front": "1053R",
+    "rear": "1054R",
+    "sha256": "11cfe9bb62b4018a2705b2c71fc50ad0e2a4e802cb01842f35de8df6ddb98811",
+    "fingerprint": "65d88d19e5bdad46a444a4a85bce7948",
+    "frontField": "frontrideheight",
+    "rearField": "rearrideheight"
+  },
+  "XRAY:XB2:2025": {
+    "front": "1053R",
+    "rear": "1054R",
+    "sha256": "f366df562bf00a35b7118d36d7b592958c4666be8eb5033fd11237477dba1cdc",
+    "fingerprint": "65d88d19e5bdad46a444a4a85bce7948",
+    "frontField": "frontrideheight",
+    "rearField": "rearrideheight"
+  },
+  "XRAY:XB2:2026": {
+    "front": "1053R",
+    "rear": "1054R",
+    "sha256": "991725f9ff19e28c828716fcabd3c6af71d291d8d9c20ea0607666b37b584dd5",
+    "fingerprint": "65d88d19e5bdad46a444a4a85bce7948",
+    "frontField": "frontrideheight",
+    "rearField": "rearrideheight"
+  },
+  "XRAY:XB2:2027": {
+    "front": "1053R",
+    "rear": "1054R",
+    "sha256": "33b9d6007b5ced0c597c8f5843313121bc5a4e48431d005b614ebf67014c8e7d",
+    "fingerprint": "65d88d19e5bdad46a444a4a85bce7948",
+    "frontField": "frontrideheight",
+    "rearField": "rearrideheight"
+  },
+  "XRAY:XB4:2024": {
+    "front": "572R",
+    "rear": "577R",
+    "sha256": "171e2743e865dd497ecd9d41d2f44247e79c7e3a340eec3f472ac3e15fcb36e5",
+    "fingerprint": "f9d25d6b8ea8674987909ee80a567c1b",
+    "frontField": "ride height",
+    "rearField": "ride height01"
+  },
+  "XRAY:XB4:2025": {
+    "front": "572R",
+    "rear": "577R",
+    "sha256": "ecbc58d1ed0ee2c080f752adc32545411970811efc009bd210e370170e595aeb",
+    "fingerprint": "f9d25d6b8ea8674987909ee80a567c1b",
+    "frontField": "ride height",
+    "rearField": "ride height01"
+  },
+  "XRAY:XB4:2026": {
+    "front": "572R",
+    "rear": "577R",
+    "sha256": "f57847235a0422f42ab0555d724c1f9e08811226e54ed4cbfca1fbb1dee4bf4d",
+    "fingerprint": "f9d25d6b8ea8674987909ee80a567c1b",
+    "frontField": "ride height",
+    "rearField": "ride height01"
+  }
+}

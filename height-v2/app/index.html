@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07121c">
+<meta name="robots" content="noindex,nofollow">
+<title>JACRC Height V2 · Pruebas</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=1">
+<script src="core.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><strong>JAC<span>RC</span> <b>HEIGHT V2</b></strong><small>Versión de pruebas 0.1</small></div>
+  <button id="connect" class="bt-btn" type="button" aria-label="Conectar medidor Bluetooth"><span class="bt-mark" aria-hidden="true">ᛒ</span><span id="connectText">Conectar</span></button>
+</header>
+<div id="connectionStrip" class="connection-strip" role="status"><span id="connectionDot" class="dot"></span><span id="connectionText">Medidor desconectado</span><button id="install" type="button" class="text-btn" hidden>Instalar app</button></div>
+<main id="main">
+<section id="measureView" aria-label="Medición de altura">
+  <div class="context"><div class="context-item"><span>Coche seleccionado</span><button id="contextCar" type="button" class="context-value">Seleccionar coche <i aria-hidden="true">›</i></button></div><div class="context-item"><span>Reglaje de referencia</span><button id="contextSetup" type="button" class="context-value">Seleccionar setup <i aria-hidden="true">›</i></button></div></div>
+  <div class="measure-panel">
+    <div class="car-stage">
+      <img class="buggy" src="buggy.png" width="1000" height="375" alt="Buggy RC de perfil: morro y rueda delantera a la izquierda; alerón y rueda trasera a la derecha.">
+      <div class="axle-select" role="group" aria-label="Selecciona el eje de medición">
+        <button id="frontSelect" type="button" class="axis-tab active" aria-pressed="true"><span class="select-dot"></span>DELANTERA</button>
+        <button id="rearSelect" type="button" class="axis-tab" aria-pressed="false"><span class="select-dot"></span>TRASERA</button>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <article id="frontCard" class="axle-card active">
+        <div class="metric ref"><div class="metric-label">Referencia</div><div class="value"><output id="frontRef">—</output><small>mm</small></div></div>
+        <div class="metric goal"><label for="frontGoal" class="metric-label">Altura objetivo</label><div class="goal-field"><input id="frontGoal" type="number" inputmode="decimal" min="5" max="30" step="0.1" placeholder="—" aria-label="Altura objetivo delantera"><small>mm</small></div></div>
+        <div class="metric actual"><div class="metric-label">Altura real</div><div class="value actual-value"><output id="frontActual">—</output><small>mm</small></div><div id="frontReadState" class="read-state">Sin lectura</div></div>
+        <div id="frontDiff" class="difference">—</div>
+      </article>
+      <article id="rearCard" class="axle-card">
+        <div class="metric ref"><div class="metric-label">Referencia</div><div class="value"><output id="rearRef">—</output><small>mm</small></div></div>
+        <div class="metric goal"><label for="rearGoal" class="metric-label">Altura objetivo</label><div class="goal-field"><input id="rearGoal" type="number" inputmode="decimal" min="5" max="30" step="0.1" placeholder="—" aria-label="Altura objetivo trasera"><small>mm</small></div></div>
+        <div class="metric actual"><div class="metric-label">Altura real</div><div class="value actual-value"><output id="rearActual">—</output><small>mm</small></div><div id="rearReadState" class="read-state">Sin lectura</div></div>
+        <div id="rearDiff" class="difference">—</div>
+      </article>
+    </div>
+    <button id="capture" type="button" class="primary wide" disabled>Fijar altura delantera</button>
+    <p id="measurementHint" class="hint">Conecta el medidor y selecciona el eje que vas a medir.</p>
+    <div class="range-note"><span>Rango de trabajo 5–30 mm</span><button id="clearReadings" type="button" class="text-btn">Borrar lecturas</button></div>
+  </div>
+</section>
+<section id="garageView" class="view" aria-labelledby="garageTitle" hidden>
+  <div class="view-heading"><button class="back" data-main type="button" aria-label="Volver a medición">‹</button><h1 id="garageTitle">Mi garaje</h1></div>
+  <p class="hint">Los mismos coches que utilizas en JACRC Setup, en este móvil.</p>
+  <div id="garageList" class="list"></div>
+  <button id="addCar" type="button" class="primary wide">Añadir coche</button>
+  <form id="carForm" class="panel form" hidden>
+    <h2>Nuevo coche en el garaje común</h2>
+    <label>Marca<select id="carBrand"></select></label>
+    <label>Modelo<select id="carModel"></select></label>
+    <label>Año<select id="carYear"></select></label>
+    <label>Versión / superficie<select id="carSurface"><option>Carpet</option><option>Dirt</option><option>Astro</option></select></label>
+    <label>Apodo (opcional)<input id="carNickname" maxlength="70" placeholder="Mi coche"></label>
+    <div class="button-row"><button type="submit" class="primary">Guardar coche</button><button type="button" id="cancelCar">Cancelar</button></div>
+  </form>
+  <a class="action-link" href="/setup/pruebas.html?v=0.11&amp;instalar=2" target="_blank" rel="noopener">Gestionar garaje en JACRC Setup ↗</a>
+</section>
+<section id="setupView" class="view" aria-labelledby="setupTitle" hidden>
+  <div class="view-heading"><button class="back" data-main type="button" aria-label="Volver a medición">‹</button><h1 id="setupTitle">Set up</h1></div>
+  <p id="setupCar" class="hint"></p>
+  <h2>Configuraciones de fábrica</h2>
+  <div id="factoryList" class="list"></div>
+  <h2>Reglajes guardados</h2>
+  <div id="savedList" class="list"></div>
+  <a class="action-link" href="/setup/pruebas.html?v=0.11&amp;instalar=2" target="_blank" rel="noopener">Crear o editar reglajes en JACRC Setup ↗</a>
+  <p class="hint">Al seleccionar un reglaje se leen las alturas de los campos verificados de su hoja. No se modifican los reglajes originales.</p>
+</section>
+<section id="calView" class="view" aria-labelledby="calTitle" hidden>
+  <div class="view-heading"><button class="back" data-main type="button" aria-label="Volver a medición">‹</button><h1 id="calTitle">Calibración</h1></div>
+  <div class="panel cal-summary"><div><span class="metric-label">Calibración activa</span><strong id="calSource">Inicial del prototipo V0.2</strong><small id="calRadius">Radio efectivo: —</small></div><div><span class="metric-label">Sensor RAW</span><strong id="calRaw">—</strong><small id="calSensor">Sin conexión</small></div></div>
+  <p class="hint">Coloca las galgas de 10, 20 y 30 mm sucesivamente. Espera una lectura estable y pulsa Capturar. No se escribe nada en el AS5600 ni en el firmware.</p>
+  <div class="panel cal-points" id="calPoints">
+    <div class="cal-step"><div><b>10 mm</b><small id="point10">Sin capturar</small></div><button type="button" data-point="10" disabled>Capturar</button></div>
+    <div class="cal-step"><div><b>20 mm</b><small id="point20">Sin capturar</small></div><button type="button" data-point="20" disabled>Capturar</button></div>
+    <div class="cal-step"><div><b>30 mm</b><small id="point30">Sin capturar</small></div><button type="button" data-point="30" disabled>Capturar</button></div>
+  </div>
+  <p id="calNotice" class="hint" role="status">Conecta el medidor para calibrar.</p>
+  <button id="saveCal" type="button" disabled class="primary wide">Guardar calibración</button>
+  <button id="resetDraft" type="button" class="wide">Repetir capturas</button>
+  <div class="panel floor-check">
+    <h2>Comprobación en el suelo</h2>
+    <p class="hint">Palpador completamente apoyado (grosor 2,14 mm). Solo comprueba el RAW; no interviene en la calibración.</p>
+    <div class="cal-step"><div><b id="floorRaw">—</b><small id="floorNote">Referencia inicial: RAW 2574</small></div><button id="checkFloor" type="button" disabled>Comprobar</button></div>
+  </div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Navegación">
+  <button id="navGarage" type="button" data-view="garage"><span class="nav-icon" aria-hidden="true">⌂</span>GARAJE</button>
+  <button id="navSetup" type="button" data-view="setup"><span class="nav-icon" aria-hidden="true">≡</span>SET UP</button>
+  <button id="navCal" type="button" data-view="cal"><span class="nav-icon" aria-hidden="true">◎</span>CALIBRACIÓN</button>
+</nav>
+</div>
+</body>
+</html>
