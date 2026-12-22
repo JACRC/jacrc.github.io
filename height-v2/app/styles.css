@@ -15,3 +15,61 @@ main{flex:1;padding:13px 12px calc(88px + var(--safe-bottom));min-width:0}.conte
 @media(min-width:500px){main{padding-inline:18px}.context{grid-template-columns:repeat(2,minmax(0,1fr))}.measure-panel{padding:14px 16px}.metric{padding-block:14px}.axis-tab{font-size:14px}.metric-label{font-size:13px}.range-note{font-size:12px}}
 @media(max-width:350px){.brand strong{font-size:18px}.bt-btn{font-size:12px;padding:6px}.compare-grid,.axle-select{gap:6px}.axle-card{padding-inline:6px}.metric-label{font-size:10px}.bottom-nav button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* V0.1.2 · Las mediciones son el contenido principal. */
+#measureView { display:flex; flex-direction:column; gap:9px; }
+.topbar { padding:9px 12px 8px; padding-top:max(9px,env(safe-area-inset-top)); }
+.connection-strip { min-height:30px; padding:4px 13px; }
+main { padding-top:8px; padding-inline:8px; }
+.measure-panel { padding:5px 7px 8px; border-radius:14px; }
+.buggy { width:min(73%,300px); max-height:107px; object-fit:contain; }
+.axle-select { margin-top:0; margin-bottom:6px; gap:7px; }
+.axis-tab { min-height:39px; padding:7px 3px; }
+.compare-grid { gap:7px; }
+.axle-card { padding:0 6px 6px; container-type:inline-size; }
+.metric { padding:8px 0 7px; }
+.metric-label { font-size:12px; }
+.value { margin-top:4px; gap:3px; }
+.value output { font-size:clamp(28px,8.5vw,43px); letter-spacing:-1.1px; }
+.goal-field { margin-top:4px; gap:3px; }
+.goal-field input { font-size:clamp(28px,8.4vw,43px); height:49px; padding-inline:0; }
+.actual { padding-top:10px; min-height:112px; }
+.actual-value { flex-direction:column; align-items:center; gap:1px; }
+.actual-value output {
+  font-size:clamp(40px,14vw,76px);
+  font-size:clamp(32px,37cqw,76px);
+  letter-spacing:-.04em;
+  line-height:1;
+  white-space:nowrap;
+}
+.actual-value output.out { font-size:clamp(14px,4vw,20px); letter-spacing:0; white-space:normal; min-height:1.75em; display:flex; align-items:center; }
+.actual-value small { line-height:1; }
+.read-state { margin-top:4px; }
+.difference { font-size:12px; padding-top:5px; }
+
+.lock-reading { display:block; width:100%; min-height:44px; margin:0 0 6px; padding:6px; border-color:var(--cyan); background:#0b5967; color:white; font-size:15px; }
+.lock-reading.locked { background:#14383b; border-color:#4ac5a5; color:#6ee0bc; }
+.lock-reading:disabled { background:#102632; border-color:#41606e; }
+.actual { padding-bottom:6px; }
+
+#measurementHint { font-size:12px; margin:5px 2px; line-height:1.3; }
+.range-note { margin-top:4px; padding-top:3px; }
+.range-note .text-btn { min-height:28px; }
+#measureView .context { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:0; }
+.context-item { padding:7px 9px; gap:3px; }
+.context-value { font-size:12px; min-height:32px; }
+.context-value i { font-size:18px; }
+@media(min-width:500px){
+  main { padding-inline:16px; }
+  .measure-panel { padding:8px 12px 12px; }
+  .axle-card { padding-inline:10px; }
+  .metric-label { font-size:13px; }
+  .context-value { font-size:14px; }
+}
+@media(max-width:350px){
+  .axle-card { padding-inline:4px; }
+  .metric-label { font-size:11px; }
+  .actual-value output { font-size:clamp(32px,37cqw,76px); }
+  .context-item { padding-inline:6px; }
+  .context-value { font-size:11px; }
+}

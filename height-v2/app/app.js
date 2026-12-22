@@ -82,16 +82,17 @@ function renderMeasurement(){
  const value=current();
  for(const a of ['front','rear']){
  const is=a===active;$(a+'Select').classList.toggle('active',is);$(a+'Select').setAttribute('aria-pressed',String(is));$(a+'Card').classList.toggle('active',is);
- const live=is&&fresh(),v=live?(value.valid?value.mm:null):held[a];
+ const locked=held[a]!==null,live=is&&!locked&&fresh(),v=locked?held[a]:live&&value.valid?value.mm:null;
  const out=$(a+'Actual'),note=$(a+'ReadState'),delta=$(a+'Diff');
  out.classList.toggle('out',live&&!value.valid);out.textContent=live&&!value.valid?'Fuera de rango':C.format(v,2);
- note.className='read-state'+(live&&value.valid?' live':!live&&v!==null?' saved':'');
- note.textContent=live?(value.valid?(value.estimated?'● Estimada':held[a]!==null?'● Directo · fijada':'● En directo'):'Fuera de 3–33 mm'):v!==null?(C.isEstimated(v)?'Fijada · estimada':'Fijada'):(is&&connection==='on'?'Esperando lectura':'Sin lectura');
+ note.className='read-state'+(locked?' saved':live&&value.valid?' live':'');
+ note.textContent=locked?(C.isEstimated(v)?'Fijada · estimada':'● Fijada'):live?(value.valid?(value.estimated?'● Estimada':'● En directo'):'Fuera de 3–33 mm'):(is&&connection==='on'?'Esperando lectura':'Sin lectura');
+ const lock=$(a+'Lock');lock.textContent=locked?'Liberar':'Fijar';lock.disabled=!locked&&!(is&&value.valid&&car);lock.classList.toggle('locked',locked);
+ lock.setAttribute('aria-pressed',String(locked));lock.setAttribute('aria-label',(locked?'Liberar':'Fijar')+' altura '+(a==='front'?'delantera':'trasera'));
  if(v!==null&&goals[a]!==null){const dv=goals[a]-v;delta.className='difference '+(Math.abs(dv)<=0.05?'good':'adjust');delta.textContent=Math.abs(dv)<=.05?'En objetivo':(dv>0?'Subir ':'Bajar ')+C.format(Math.abs(dv),2)+' mm'}
  else{delta.textContent='—';delta.className='difference'}
  }
- $('capture').disabled=!value.valid||!car;$('capture').textContent=(held[active]!==null?'Actualizar altura ':'Fijar altura ')+(active==='front'?'delantera':'trasera');
- $('measurementHint').textContent=!car?'Selecciona un coche en GARAJE.':connection!=='on'?'Conecta el medidor y selecciona el eje que vas a medir.':!fresh()?'Esperando una lectura válida del sensor.':!value.valid?'La lectura está fuera del rango de trabajo.':refs.why&&source?refs.why:'Pulsa Fijar para conservar la lectura de este eje al medir el otro.';
+ $('measurementHint').textContent=!car?'Selecciona un coche en GARAJE.':held.front!==null&&held.rear!==null?'Ambas alturas fijadas. Pulsa Liberar para repetir una medida.':held[active]!==null?'Altura fijada. Selecciona el otro eje para medirlo.':connection!=='on'?'Conecta el medidor y selecciona el eje que vas a medir.':!fresh()?'Esperando una lectura válida del sensor.':!value.valid?'La lectura está fuera del rango de trabajo.':refs.why&&source?refs.why:'Pulsa Fijar para bloquear esta lectura.';
 }
 function setConnection(s,text){connection=s;$('connectionDot').className='dot '+(s==='on'?'online':s==='connecting'?'waiting':s==='error'?'error':'');$('connectionText').textContent=text;$('connectText').textContent=s==='on'?'Desconectar':s==='connecting'?'Conectando…':'Conectar';$('connect').disabled=s==='connecting';renderMeasurement();renderCal()}
 function resetLive(){lastPacket=null;lastTime=0;samples=[];draft={};floorCapture=null}
@@ -149,7 +150,11 @@ $('addCar').onclick=()=>{fillForm();$('carForm').hidden=false;$('carForm').scrol
 $('carForm').onsubmit=e=>{e.preventDefault();const brand=$('carBrand').value,model=$('carModel').value,year=$('carYear').value,surface=$('carSurface').value,nickname=$('carNickname').value.trim();if(!catalog[[brand,model,year].join(':')])return;
  const c={id:crypto.randomUUID(),brand,model,year,surface,nickname};if(!write(GARAGE,[...listCars(),c])){alert('No se pudo guardar el coche.');return}state.carId=c.id;$('carForm').hidden=true;$('carNickname').value='';syncData({resetReadings:true});show('measure')};
 for(const a of ['front','rear']){$(a+'Goal').onchange=e=>{const n=C.num(e.target.value);if(e.target.value===''){goals[a]=null;storeGoals()}else if(n===null||n<C.MIN||n>C.MAX){e.target.value=goals[a]??'';alert('Introduce una altura entre 3 y 33 mm.')}else{goals[a]=n;storeGoals()}renderMeasurement()};$(a+'Select').onclick=()=>selectAxis(a)}
-$('capture').onclick=()=>{const v=current();if(v.valid&&car){held[active]=v.mm;renderMeasurement();$('measurementHint').textContent='Lectura '+(active==='front'?'delantera':'trasera')+' fijada. Selecciona el otro eje cuando quieras.'}};
+for(const a of ['front','rear'])$(a+'Lock').onclick=()=>{
+ if(held[a]!==null){held[a]=null;selectAxis(a);return}
+ const v=current();
+ if(active===a&&v.valid&&car){held[a]=v.mm;renderMeasurement()}
+};
 $('clearReadings').onclick=()=>{held={front:null,rear:null};renderMeasurement()};
 $('connect').onclick=connect;$('contextCar').onclick=()=>show('garage');$('contextSetup').onclick=()=>show('setup');
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>show(b.dataset.view);for(const b of document.querySelectorAll('[data-main]'))b.onclick=()=>show('measure');
@@ -159,7 +164,7 @@ $('checkFloor').onclick=()=>{const r=fresh()?C.stableRaw(samples):null;if(r!==nu
 window.addEventListener('storage',e=>{if(e.key===GARAGE||e.key===GARAGE_OLD||e.key?.startsWith('jacrc:test:setups:')||e.key?.startsWith('jacrc:setups:'))syncData()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncData()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});$('install').onclick=async()=>{if(installEvent){const e=installEvent;installEvent=null;$('install').hidden=true;try{await e.prompt()}catch{}}};window.addEventListener('appinstalled',()=>{$('install').hidden=true;installEvent=null});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=2',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=3',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 async function loadLibrary(){
  try{const response=await Promise.all([fetch('/setup/biblioteca/catalogo.json',{cache:'no-cache'}),fetch('ride-fields.json?v=1',{cache:'no-cache'})]);if(response.some(r=>!r.ok))throw Error('Biblioteca no disponible');[catalog,map]=await Promise.all(response.map(r=>r.json()));libraryReady=true}catch{catalog=object(read('jacrc:catalog:test:v1',{}));try{const r=await fetch('ride-fields.json?v=1');if(r.ok)map=await r.json()}catch{}libraryReady=Object.keys(catalog).length>0&&Object.keys(map).length>0;libraryError=libraryReady?'':'No se ha podido cargar la biblioteca. Comprueba la conexión.'}
  syncData();

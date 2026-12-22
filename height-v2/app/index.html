@@ -6,23 +6,22 @@
 <meta name="theme-color" content="#07121c">
 <meta name="robots" content="noindex,nofollow">
 <title>JACRC Height V2 · Pruebas</title>
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="icon" href="height-icon-192.png">
+<link rel="apple-touch-icon" href="height-icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="stylesheet" href="styles.css?v=3">
 <script src="core.js?v=2" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <div class="shell">
 <header class="topbar">
-  <div class="brand"><strong>JAC<span>RC</span> <b>HEIGHT V2</b></strong><small>Versión de pruebas 0.1.1</small></div>
+  <div class="brand"><strong>JAC<span>RC</span> <b>HEIGHT V2</b></strong><small>Versión de pruebas 0.1.2</small></div>
   <button id="connect" class="bt-btn" type="button" aria-label="Conectar medidor Bluetooth"><span class="bt-mark" aria-hidden="true">ᛒ</span><span id="connectText">Conectar</span></button>
 </header>
 <div id="connectionStrip" class="connection-strip" role="status"><span id="connectionDot" class="dot"></span><span id="connectionText">Medidor desconectado</span><button id="install" type="button" class="text-btn" hidden>Instalar app</button></div>
 <main id="main">
 <section id="measureView" aria-label="Medición de altura">
-  <div class="context"><div class="context-item"><span>Coche seleccionado</span><button id="contextCar" type="button" class="context-value">Seleccionar coche <i aria-hidden="true">›</i></button></div><div class="context-item"><span>Reglaje de referencia</span><button id="contextSetup" type="button" class="context-value">Seleccionar setup <i aria-hidden="true">›</i></button></div></div>
   <div class="measure-panel">
     <div class="car-stage">
       <img class="buggy" src="buggy.png" width="1000" height="375" alt="Buggy RC de perfil: morro y rueda delantera a la izquierda; alerón y rueda trasera a la derecha.">
@@ -36,19 +35,21 @@
         <div class="metric ref"><div class="metric-label">Referencia</div><div class="value"><output id="frontRef">—</output><small>mm</small></div></div>
         <div class="metric goal"><label for="frontGoal" class="metric-label">Altura objetivo</label><div class="goal-field"><input id="frontGoal" type="number" inputmode="decimal" min="3" max="33" step="0.1" placeholder="—" aria-label="Altura objetivo delantera"><small>mm</small></div></div>
         <div class="metric actual"><div class="metric-label">Altura real</div><div class="value actual-value"><output id="frontActual">—</output><small>mm</small></div><div id="frontReadState" class="read-state">Sin lectura</div></div>
+        <button id="frontLock" type="button" class="lock-reading" aria-label="Fijar altura delantera" aria-pressed="false" disabled>Fijar</button>
         <div id="frontDiff" class="difference">—</div>
       </article>
       <article id="rearCard" class="axle-card">
         <div class="metric ref"><div class="metric-label">Referencia</div><div class="value"><output id="rearRef">—</output><small>mm</small></div></div>
         <div class="metric goal"><label for="rearGoal" class="metric-label">Altura objetivo</label><div class="goal-field"><input id="rearGoal" type="number" inputmode="decimal" min="3" max="33" step="0.1" placeholder="—" aria-label="Altura objetivo trasera"><small>mm</small></div></div>
         <div class="metric actual"><div class="metric-label">Altura real</div><div class="value actual-value"><output id="rearActual">—</output><small>mm</small></div><div id="rearReadState" class="read-state">Sin lectura</div></div>
+        <button id="rearLock" type="button" class="lock-reading" aria-label="Fijar altura trasera" aria-pressed="false" disabled>Fijar</button>
         <div id="rearDiff" class="difference">—</div>
       </article>
     </div>
-    <button id="capture" type="button" class="primary wide" disabled>Fijar altura delantera</button>
     <p id="measurementHint" class="hint">Conecta el medidor y selecciona el eje que vas a medir.</p>
     <div class="range-note"><span>Rango de trabajo 3–33 mm</span><button id="clearReadings" type="button" class="text-btn">Borrar lecturas</button></div>
   </div>
+  <div class="context"><div class="context-item"><span>Coche seleccionado</span><button id="contextCar" type="button" class="context-value">Seleccionar coche <i aria-hidden="true">›</i></button></div><div class="context-item"><span>Reglaje de referencia</span><button id="contextSetup" type="button" class="context-value">Seleccionar setup <i aria-hidden="true">›</i></button></div></div>
 </section>
 <section id="garageView" class="view" aria-labelledby="garageTitle" hidden>
   <div class="view-heading"><button class="back" data-main type="button" aria-label="Volver a medición">‹</button><h1 id="garageTitle">Mi garaje</h1></div>
