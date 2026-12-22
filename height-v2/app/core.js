@@ -2,6 +2,7 @@
 (function(root,factory){const v=factory();if(typeof module==='object'&&module.exports)module.exports=v;else root.HeightCore=v})(globalThis,function(){
 'use strict';
 const UUID={service:'a9c00001-6b5b-4dd7-bfb7-7e8f4a8f9c11',diag:'a9c00002-6b5b-4dd7-bfb7-7e8f4a8f9c11'};
+const MIN=3,MAX=33,TOL=0.05;
 const K=2*Math.PI/4096, INITIAL={raw10:2664,raw20:2792,raw30:2928}, FLOOR=2574;
 const rawOK=x=>Number.isInteger(x)&&x>=0&&x<4096;
 function diff(a,b){return ((a-b+2048+4096)%4096)-2048}
@@ -16,7 +17,7 @@ function calibrate(raw10,raw20,raw30){
  if(!Number.isFinite(R)||R<40||R>70||Math.sign(A)!==direction)throw Error('Radio efectivo no coherente con el palpador de 52 mm. Repite la calibración.');
  const cal={raw10,raw20,raw30,A,B,R,direction};
  // La función debe subir de forma continua en todo el intervalo de trabajo.
- const start=d1*direction-100,end=d3*direction;
+ const start=d1*direction-200,end=d3*direction+100;
  let prior=-Infinity;for(let i=start;i<=end;i++){
  const raw=(raw20+i*direction+4096)%4096,h=height(raw,cal);if(h<=prior)throw Error('El ajuste angular no es monotónico.');prior=h;
  }
@@ -24,14 +25,16 @@ function calibrate(raw10,raw20,raw30){
 }
 function measurement(raw,cal){
  if(!rawOK(raw)||!cal)return {valid:false,reason:'Sin lectura'};
- const d=diff(raw,cal.raw20)*cal.direction,upper=diff(cal.raw30,cal.raw20)*cal.direction;
- // Evitar la repetición trigonométrica fuera del recorrido mecánico.
- if(d<-600||d>upper)return {valid:false,reason:'Fuera de rango'};
- const v=height(raw,cal);
- // 5 mm de referencia produjo 4,99 mm. Admitir media cuenta en el borde inferior.
- if(v<4.95||v>30.001)return {valid:false,reason:'Fuera de rango'};
- return {valid:true,mm:v};
+ const d=diff(raw,cal.raw20)*cal.direction;
+ // Rechazar giros ajenos al arco mecánico y ramas descendentes del modelo.
+ if(d<-600||d>600)return {valid:false,reason:'Fuera de rango'};
+ const t=diff(raw,cal.raw20)*K,v=height(raw,cal);
+ if((cal.A*Math.cos(t)-cal.B*Math.sin(t))*cal.direction<=0)return {valid:false,reason:'Fuera de rango'};
+ // Media cuenta aproximada para no perder la lectura de la galga en el borde.
+ if(v<MIN-TOL||v>MAX+TOL)return {valid:false,reason:'Fuera de rango'};
+ return {valid:true,mm:v,estimated:isEstimated(v)};
 }
+function isEstimated(v){return v<4.95||v>30.05}
 function parsePacket(packet){
  const t=String(packet).replace(/\0/g,'').trim();
  if(t==='E,I2C')return {ok:false,reason:'Error I²C'};
@@ -66,5 +69,5 @@ function references(car,source,catalog,map){
  return {front,rear,why:front===null||rear===null?'Alguna altura no está indicada en la hoja.':''};
 }
 const format=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false}):'—';
-return {UUID,INITIAL,FLOOR,diff,calibrate,height,measurement,parsePacket,stableRaw,num,carKey,references,format};
+return {UUID,INITIAL,FLOOR,MIN,MAX,diff,calibrate,height,measurement,isEstimated,parsePacket,stableRaw,num,carKey,references,format};
 });

@@ -25,7 +25,7 @@ function sources(c){
 function refFor(c,s){return C.references(c,s,catalog,map)}
 function sourceID(s){return s?s.kind+':'+s.id:'none'}
 function targetKey(){return car?car.id+'|'+sourceID(source):null}
-function reloadGoals(){const k=targetKey(),v=k?object(state.targets[k]):{};goals={};for(const a of ['front','rear']){const stored=Object.hasOwn(v,a)?C.num(v[a]):refs[a];goals[a]=stored!==null&&stored>=5&&stored<=30?stored:null;$(a+'Goal').value=goals[a]??'';$(a+'Goal').disabled=!car}}
+function reloadGoals(){const k=targetKey(),v=k?object(state.targets[k]):{};goals={};for(const a of ['front','rear']){const stored=Object.hasOwn(v,a)?C.num(v[a]):refs[a];goals[a]=stored!==null&&stored>=C.MIN&&stored<=C.MAX?stored:null;$(a+'Goal').value=goals[a]??'';$(a+'Goal').disabled=!car}}
 function storeGoals(){const k=targetKey();if(k){state.targets[k]={...goals};saveState()}}
 function syncData({resetReadings=false}={}){
  const previousCar=car?.id,previousSource=sourceID(source);
@@ -86,7 +86,7 @@ function renderMeasurement(){
  const out=$(a+'Actual'),note=$(a+'ReadState'),delta=$(a+'Diff');
  out.classList.toggle('out',live&&!value.valid);out.textContent=live&&!value.valid?'Fuera de rango':C.format(v,2);
  note.className='read-state'+(live&&value.valid?' live':!live&&v!==null?' saved':'');
- note.textContent=live?(value.valid?(held[a]!==null?'● Directo · fijada':'● En directo'):'Fuera de 5–30 mm'):v!==null?'Fijada':(is&&connection==='on'?'Esperando lectura':'Sin lectura');
+ note.textContent=live?(value.valid?(value.estimated?'● Estimada':held[a]!==null?'● Directo · fijada':'● En directo'):'Fuera de 3–33 mm'):v!==null?(C.isEstimated(v)?'Fijada · estimada':'Fijada'):(is&&connection==='on'?'Esperando lectura':'Sin lectura');
  if(v!==null&&goals[a]!==null){const dv=goals[a]-v;delta.className='difference '+(Math.abs(dv)<=0.05?'good':'adjust');delta.textContent=Math.abs(dv)<=.05?'En objetivo':(dv>0?'Subir ':'Bajar ')+C.format(Math.abs(dv),2)+' mm'}
  else{delta.textContent='—';delta.className='difference'}
  }
@@ -148,7 +148,7 @@ $('carBrand').onchange=fillForm;$('carModel').onchange=fillForm;
 $('addCar').onclick=()=>{fillForm();$('carForm').hidden=false;$('carForm').scrollIntoView({block:'nearest'})};$('cancelCar').onclick=()=>{$('carForm').hidden=true};
 $('carForm').onsubmit=e=>{e.preventDefault();const brand=$('carBrand').value,model=$('carModel').value,year=$('carYear').value,surface=$('carSurface').value,nickname=$('carNickname').value.trim();if(!catalog[[brand,model,year].join(':')])return;
  const c={id:crypto.randomUUID(),brand,model,year,surface,nickname};if(!write(GARAGE,[...listCars(),c])){alert('No se pudo guardar el coche.');return}state.carId=c.id;$('carForm').hidden=true;$('carNickname').value='';syncData({resetReadings:true});show('measure')};
-for(const a of ['front','rear']){$(a+'Goal').onchange=e=>{const n=C.num(e.target.value);if(e.target.value===''){goals[a]=null;storeGoals()}else if(n===null||n<5||n>30){e.target.value=goals[a]??'';alert('Introduce una altura entre 5 y 30 mm.')}else{goals[a]=n;storeGoals()}renderMeasurement()};$(a+'Select').onclick=()=>selectAxis(a)}
+for(const a of ['front','rear']){$(a+'Goal').onchange=e=>{const n=C.num(e.target.value);if(e.target.value===''){goals[a]=null;storeGoals()}else if(n===null||n<C.MIN||n>C.MAX){e.target.value=goals[a]??'';alert('Introduce una altura entre 3 y 33 mm.')}else{goals[a]=n;storeGoals()}renderMeasurement()};$(a+'Select').onclick=()=>selectAxis(a)}
 $('capture').onclick=()=>{const v=current();if(v.valid&&car){held[active]=v.mm;renderMeasurement();$('measurementHint').textContent='Lectura '+(active==='front'?'delantera':'trasera')+' fijada. Selecciona el otro eje cuando quieras.'}};
 $('clearReadings').onclick=()=>{held={front:null,rear:null};renderMeasurement()};
 $('connect').onclick=connect;$('contextCar').onclick=()=>show('garage');$('contextSetup').onclick=()=>show('setup');
@@ -159,7 +159,7 @@ $('checkFloor').onclick=()=>{const r=fresh()?C.stableRaw(samples):null;if(r!==nu
 window.addEventListener('storage',e=>{if(e.key===GARAGE||e.key===GARAGE_OLD||e.key?.startsWith('jacrc:test:setups:')||e.key?.startsWith('jacrc:setups:'))syncData()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncData()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});$('install').onclick=async()=>{if(installEvent){const e=installEvent;installEvent=null;$('install').hidden=true;try{await e.prompt()}catch{}}};window.addEventListener('appinstalled',()=>{$('install').hidden=true;installEvent=null});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=1',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=2',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 async function loadLibrary(){
  try{const response=await Promise.all([fetch('/setup/biblioteca/catalogo.json',{cache:'no-cache'}),fetch('ride-fields.json?v=1',{cache:'no-cache'})]);if(response.some(r=>!r.ok))throw Error('Biblioteca no disponible');[catalog,map]=await Promise.all(response.map(r=>r.json()));libraryReady=true}catch{catalog=object(read('jacrc:catalog:test:v1',{}));try{const r=await fetch('ride-fields.json?v=1');if(r.ok)map=await r.json()}catch{}libraryReady=Object.keys(catalog).length>0&&Object.keys(map).length>0;libraryError=libraryReady?'':'No se ha podido cargar la biblioteca. Comprueba la conexión.'}
  syncData();
