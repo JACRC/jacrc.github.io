@@ -2,11 +2,34 @@
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="JACRC Setup: consulta, edita y guarda los reglajes de tus coches RC con las hojas originales del fabricante.">
-<title>JACRC Setup | JACRC</title><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/setup-192.png"><link rel="apple-touch-icon" href="/assets/icons/setup-192.png"><link rel="stylesheet" href="../estilos.css"></head>
+<title>JACRC Setup | JACRC</title><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/setup-192.png"><link rel="apple-touch-icon" href="/assets/icons/setup-192.png"><link rel="stylesheet" href="../estilos.css"><style>
+.install-guide{scroll-margin-top:1rem}
+.install-guide .lead{font-size:1.13rem;max-width:76ch}
+.install-guide .guide-tip{padding:1rem 1.15rem;border-left:4px solid #ff494f;background:#101722;border-radius:0 .6rem .6rem 0;margin:1.2rem 0}
+.install-guide .guide-links{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0 1.6rem}
+.install-guide .guide-links a{min-height:44px}
+.install-guide .guide-sub{border-top:1px solid var(--border);padding-top:1.55rem;margin-top:1.6rem;scroll-margin-top:1rem}
+.install-guide .guide-steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:1rem}
+.install-guide .guide-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.2rem;background:#111720;border:1px solid var(--border);padding:clamp(.85rem,2.1vw,1.3rem);border-radius:.7rem;min-width:0}
+.install-guide .guide-step h4{display:flex;gap:.65rem;align-items:flex-start;font-size:1.25rem;line-height:1.25;margin:0 0 .7rem}
+.install-guide .step-number{background:#d71924;color:#fff;flex:none;border-radius:50%;min-width:2rem;height:2rem;display:grid;place-items:center;font-size:1rem}
+.install-guide .guide-step p{margin:.5rem 0;font-size:1.04rem}
+.install-guide .guide-step figure{margin:0;min-width:0}
+.install-guide .guide-step img{width:100%;height:auto;border-radius:.55rem;border:1px solid #8496ac}
+.install-guide .guide-step figcaption{font-size:.875rem;line-height:1.4;margin-top:.4rem}
+.install-guide .guide-url{display:block;color:#ffb3b5;font-family:ui-monospace,Consolas,monospace;font-size:clamp(.95rem,2.4vw,1.1rem);background:#0d1016;border:1px solid #536275;border-radius:.45rem;padding:.75rem;overflow-wrap:anywhere;user-select:all;margin:.7rem 0}
+.install-guide .guide-help{margin-top:1.5rem;padding:1.1rem;background:#111720;border:1px solid var(--border);border-radius:.65rem}
+.install-guide .guide-help dt{font-weight:750;margin:1rem 0 .25rem}
+.install-guide .guide-help dd{margin:0 0 1rem;color:var(--muted)}
+.install-guide .guide-help dd:last-child{margin-bottom:0}
+.install-guide .guide-fine{font-size:.94rem;color:var(--muted)}
+@media(max-width:720px){.install-guide .guide-step{grid-template-columns:1fr;gap:.8rem}.install-guide .guide-step img{max-width:540px;margin:auto}.install-guide .guide-links .button{width:100%}.install-guide .guide-step h4{font-size:1.15rem}}
+@media print{.install-guide .guide-step{break-inside:avoid}.install-guide .guide-links{display:none}}
+</style></head>
 <body>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="../index.html" aria-label="JACRC, inicio">JAC<span>RC</span><small>RC PERFORMANCE TECHNOLOGY</small></a>
-<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="#archivos">Descargas</a></nav>
+<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../index.html#proyectos">Proyectos</a><a href="#archivos">Instalación</a></nav>
 </div></header>
 <main class="wrap">
 <section class="section detail">
@@ -14,7 +37,7 @@
 <h1>JACRC <em>Setup</em></h1>
 <p>Gestiona los reglajes de tus coches de radiocontrol desde el móvil, utilizando las hojas originales del fabricante con sus dibujos y posiciones de ajuste.</p>
 <p>Parte de una configuración de fábrica o de una que ya tengas guardada y modifica únicamente lo que necesites.</p>
-<div class="actions"><a class="button" href="pruebas.html?v=0.11&amp;instalar=2">Abrir aplicación →</a><a class="button secondary" href="#archivos">Acceso e instalación</a></div>
+<div class="actions"><a class="button" href="pruebas.html?v=0.11&amp;instalar=2">Abrir aplicación →</a><a class="button secondary" href="#archivos">Guía de instalación paso a paso</a></div>
 </div>
 <figure><img src="../assets/jacrc-setup.jpg" width="720" height="720" alt="Icono de JACRC Setup" style="max-width:420px;margin:auto"></figure>
 </section>
@@ -45,15 +68,47 @@
 <li>Modifica los ajustes sobre la hoja, añade tus comentarios y pulsa <strong>Guardar</strong>.</li>
 </ol>
 </div></section>
-<section class="section" id="archivos"><div class="panel">
-<h2>Acceso e instalación</h2>
-<p>JACRC Setup es una aplicación web. No necesitas instalar ninguna otra aplicación JACRC, descargar un APK ni importar manualmente las hojas de la biblioteca.</p>
-<div class="actions"><a class="button" href="pruebas.html?v=0.11&amp;instalar=2">Abrir aplicación web <small>V0.11</small></a></div>
-<h3 style="margin-top:1.25rem">Añadir el icono al móvil</h3>
-<ol>
-<li>Abre la aplicación en el navegador (Chrome en Android o Safari en iPhone).</li>
-<li>En Android, pulsa <strong>Instalar aplicación</strong> si aparece en la aplicación o abre el menú de Chrome y selecciona <strong>Instalar y crear acceso directo → Instalar</strong>. En iPhone, utiliza Compartir y <strong>Añadir a pantalla de inicio</strong>.</li>
-</ol>
-<p>La primera carga de las hojas necesita conexión a internet. Los reglajes se guardan en el navegador del dispositivo. Esta versión de pruebas mantiene separados sus datos de los de la versión anterior; borrar los datos del navegador puede eliminar los reglajes guardados.</p>
+<section class="section install-guide" id="archivos" aria-labelledby="install-title"><div class="panel">
+<h2 id="install-title">Cómo instalar JACRC Setup en el móvil</h2>
+<p class="lead">Guía paso a paso para personas que nunca han instalado una aplicación web. No necesitas saber de informática, descargar un archivo APK, usar Google Play o la App Store, ni crear una cuenta. Solo necesitas el móvil y conexión a internet para empezar.</p>
+<div class="actions"><a class="button" href="pruebas.html?v=0.11&amp;instalar=2">Abrir JACRC Setup <small>V0.11</small> →</a></div>
+<div class="guide-tip"><strong>¿Estás leyendo desde el ordenador?</strong> Ten el teléfono a mano y sigue los pasos 1 y 2. Si estás leyendo desde el propio móvil, el botón de arriba te lleva directamente a la aplicación.</div>
+<p class="guide-fine">Las imágenes son ilustraciones explicativas con las opciones importantes resaltadas en naranja. Los iconos, la posición y el texto de algunos menús pueden variar según el modelo y la versión de tu móvil.</p>
+<h3>Primero: abre la aplicación</h3>
+<ol class="guide-steps"><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">1</span><span>Abre el navegador de tu móvil</span></h4><p>Desbloquea el teléfono. Busca y pulsa <strong>Chrome</strong> si tienes Android (Samsung, Xiaomi, Google Pixel, etc.) o <strong>Safari</strong> si tienes un iPhone. Si no está en la pantalla principal, busca su nombre en la lista de aplicaciones.</p></div>
+<figure><img src="guia/abrir-navegador.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración: iconos de Chrome para Android y Safari para iPhone."><figcaption>Busca el navegador correspondiente a tu teléfono.</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">2</span><span>Entra en JACRC Setup</span></h4><p>Si estás leyendo esta guía desde tu móvil, pulsa directamente el botón <strong>Abrir JACRC Setup</strong>. Si la lees desde el ordenador, toca la barra de direcciones del navegador del móvil y escribe lo siguiente, sin espacios:</p><a class="guide-url" href="https://jacrc.github.io/setup/pruebas.html">https://jacrc.github.io/setup/pruebas.html</a><p>Pulsa <strong>Ir</strong>, <strong>Entrar</strong> o la flecha del teclado y espera hasta que se abra la aplicación. Verás el título JACRC SETUP y «Mi garaje».</p></div>
+<figure><img src="guia/escribir-direccion.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración: dirección completa escrita en la barra superior del navegador y tecla Ir."><figcaption>Escribe la dirección completa en una sola línea, o pulsa el enlace.</figcaption></figure></li></ol>
+<p><strong>Ahora elige tu tipo de teléfono:</strong></p>
+<div class="guide-links"><a class="button secondary" href="#instalar-android">Tengo Android</a><a class="button secondary" href="#instalar-iphone">Tengo iPhone</a></div>
+<div class="guide-sub" id="instalar-android">
+<h3>Instalación en Android (Chrome)</h3>
+<ol start="3" class="guide-steps"><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">3</span><span>Busca la opción de instalación</span></h4><p>En la pantalla de JACRC Setup, si ves el botón <strong>Instalar aplicación</strong>, púlsalo y pasa al paso 5.</p><p>Si no lo ves, toca el botón de <strong>tres puntos verticales (⋮)</strong> de Chrome, normalmente junto a la barra de direcciones.</p></div>
+<figure><img src="guia/android-abrir-menu.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración de JACRC Setup con Instalar aplicación y el menú de tres puntos señalados."><figcaption>Las dos formas llevan a la instalación.</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">4</span><span>Selecciona Instalar en el menú de Chrome</span></h4><p>Busca <strong>Instalar y crear acceso directo</strong> y después elige <strong>Instalar</strong>. En algunas versiones puede aparecer directamente «Instalar aplicación» o «Añadir a pantalla de inicio»; si hay varias alternativas, elige instalar la aplicación.</p></div>
+<figure><img src="guia/android-elegir-instalar.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración de las dos opciones consecutivas: Instalar y crear acceso directo e Instalar."><figcaption>Desliza el menú hacia arriba si no ves la opción.</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">5</span><span>Confirma la instalación</span></h4><p>Chrome mostrará una ventana con el nombre <strong>JACRC Setup</strong>. Comprueba que pertenece a <strong>jacrc.github.io</strong> y pulsa <strong>Instalar</strong> si se solicita. Espera unos segundos para que termine.</p></div>
+<figure><img src="guia/android-confirmar.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración de confirmación con el icono JACRC Setup y el botón Instalar destacado."><figcaption>No tienes que instalar ningún archivo ni registrarte.</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">6</span><span>Abre JACRC Setup desde su icono</span></h4><p>Vuelve a la pantalla de inicio del móvil. Busca el icono <strong>JACRC Setup</strong>. Si no aparece allí, busca en la lista de aplicaciones; puedes mantener pulsado el icono para moverlo a la pantalla principal según tu teléfono.</p><p>Púlsalo: debería abrirse directamente «Mi garaje». A partir de ahora, úsalo como cualquier otra aplicación.</p></div>
+<figure><img src="guia/icono-inicio.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración de la pantalla de inicio con el icono original de JACRC Setup destacado."><figcaption>Esta es la imagen del icono de JACRC Setup.</figcaption></figure></li></ol>
+</div>
+<div class="guide-sub" id="instalar-iphone">
+<h3>Instalación en iPhone (Safari)</h3>
+<p class="guide-fine">El procedimiento de Safari se incluye como alternativa. La instalación y el uso de JACRC Setup se han comprobado en Android; el funcionamiento completo en iPhone aún está pendiente de pruebas.</p>
+<ol start="3" class="guide-steps"><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">3</span><span>Abre el menú Compartir de Safari</span></h4><p>Con JACRC Setup abierto en Safari, toca <strong>Compartir</strong>, el botón con una flecha hacia arriba. Según el diseño de Safari, puede estar en la barra inferior o superior, o dentro del menú de página.</p></div>
+<figure><img src="guia/iphone-compartir.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración de Safari con la opción Compartir señalada."><figcaption>Busca el símbolo de compartir (cuadrado con flecha hacia arriba).</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">4</span><span>Añade la página a la pantalla de inicio</span></h4><p>Desplázate por las opciones y pulsa <strong>Añadir a pantalla de inicio</strong>. Si no la encuentras, busca «Editar acciones» al final de la lista para activar esta opción.</p></div>
+<figure><img src="guia/iphone-anadir.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración con Añadir a pantalla de inicio destacado."><figcaption>Esta opción crea el icono de la aplicación en el iPhone.</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">5</span><span>Confirma con Añadir</span></h4><p>Conserva el nombre <strong>JACRC Setup</strong>. Si Safari muestra «Abrir como app web», actívalo. Después toca <strong>Añadir</strong>.</p></div>
+<figure><img src="guia/iphone-confirmar.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración de la opción Abrir como app web activada y el botón Añadir."><figcaption>Si tu versión de Safari no muestra el interruptor, pulsa Añadir.</figcaption></figure></li><li class="guide-step"><div><h4><span class="step-number" aria-hidden="true">6</span><span>Utiliza el nuevo icono</span></h4><p>Regresa a la pantalla de inicio del iPhone y pulsa el nuevo icono <strong>JACRC Setup</strong>. Ya no necesitas escribir la dirección cada vez que quieras usarlo.</p></div>
+<figure><img src="guia/icono-inicio.png" width="1120" height="740" loading="lazy" decoding="async" alt="Ilustración del icono JACRC Setup en la pantalla de inicio."><figcaption>El aspecto exterior del icono puede variar un poco según tu sistema.</figcaption></figure></li></ol>
+</div>
+<div class="guide-help">
+<h3>¿No encuentras la opción de instalar?</h3>
+<dl>
+<dt>He abierto el enlace desde WhatsApp u otra aplicación.</dt><dd>Abre Chrome (Android) o Safari (iPhone) directamente, escribe la dirección indicada en el paso 2 y vuelve a intentarlo.</dd>
+<dt>En Chrome no veo «Instalar aplicación».</dt><dd>Espera a que se cargue «Mi garaje». Abre los tres puntos y busca la opción de instalación; no utilices una pestaña de incógnito. Si solo aparece «Crear acceso directo», puedes crear un icono como alternativa, aunque se abrirá en Chrome.</dd>
+<dt>El icono no aparece en la pantalla principal.</dt><dd>Busca «JACRC Setup» en todas las aplicaciones del Android o en la biblioteca de apps del iPhone. Si ya está instalado, no hace falta volver a instalarlo.</dd>
+<dt>¿Hay que volver a descargar las hojas de reglajes?</dt><dd>No. Las hojas se encuentran en la biblioteca de JACRC y la aplicación las descarga cuando las necesitas. Mantén conexión a internet durante la primera carga de cada hoja.</dd>
+<dt>¿Se guardan mis coches y reglajes?</dt><dd>Sí, en el navegador o aplicación de ese dispositivo. No borres sus datos de navegación o almacenamiento para intentar solucionar la instalación: podrías perder tus reglajes. Los datos no se sincronizan automáticamente entre móviles.</dd>
+</dl>
+<p class="guide-fine">Ayuda oficial: <a class="textlink" href="https://support.google.com/chrome/answer/9658361?hl=es&amp;co=GENIE.Platform%3DAndroid">Instalar aplicaciones web en Chrome</a> · <a class="textlink" href="https://support.apple.com/es-es/guide/iphone/iphea86e5236/ios">Añadir una app web con Safari</a>.</p>
+<div class="actions"><a class="button" href="pruebas.html?v=0.11&amp;instalar=2">Abrir JACRC Setup →</a><a class="button secondary" href="#archivos">Volver al principio de la guía ↑</a></div>
+</div>
+<p class="guide-fine">JACRC Setup V0.11, en periodo de pruebas. Esta versión mantiene separados los datos de pruebas de los de la versión anterior.</p>
 </div></section>
 </main><footer class="wrap foot">JACRC · Tecnología para el radiocontrol de competición</footer></body></html>
