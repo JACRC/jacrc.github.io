@@ -164,7 +164,7 @@ $('checkFloor').onclick=()=>{const r=fresh()?C.stableRaw(samples):null;if(r!==nu
 window.addEventListener('storage',e=>{if(e.key===GARAGE||e.key===GARAGE_OLD||e.key?.startsWith('jacrc:test:setups:')||e.key?.startsWith('jacrc:setups:'))syncData()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncData()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});$('install').onclick=async()=>{if(installEvent){const e=installEvent;installEvent=null;$('install').hidden=true;try{await e.prompt()}catch{}}};window.addEventListener('appinstalled',()=>{$('install').hidden=true;installEvent=null});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=3',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=4',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 async function loadLibrary(){
  try{const response=await Promise.all([fetch('/setup/biblioteca/catalogo.json',{cache:'no-cache'}),fetch('ride-fields.json?v=1',{cache:'no-cache'})]);if(response.some(r=>!r.ok))throw Error('Biblioteca no disponible');[catalog,map]=await Promise.all(response.map(r=>r.json()));libraryReady=true}catch{catalog=object(read('jacrc:catalog:test:v1',{}));try{const r=await fetch('ride-fields.json?v=1');if(r.ok)map=await r.json()}catch{}libraryReady=Object.keys(catalog).length>0&&Object.keys(map).length>0;libraryError=libraryReady?'':'No se ha podido cargar la biblioteca. Comprueba la conexión.'}
  syncData();
