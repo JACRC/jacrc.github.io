@@ -55,7 +55,49 @@ body:has(#menu[data-view="home"]:not([hidden])) #installArea:not([hidden]){displ
 #installApp:hover{background:#1b4c58;border-color:#59e4ef}
 #installApp svg{width:18px;height:18px;flex-shrink:0}
 #installHelp{color:#b4cad7;font-size:12px;line-height:1.55;text-align:left;max-width:520px}
-</style><script src="/setup-v012/install.js?v=2" defer></script></head><body><header><div class="masthead"><img src="/assets/icons/setup-192.png?v=2" alt="" class="appmark"><div class="appname">JAC<span>RC</span> <b>SETUP</b></div><small class="version">V0.12<br>PRUEBAS</small></div><div id="installArea" hidden><button type="button" id="installApp" aria-controls="installHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 5v8m-3-3 3 3 3-3m-4 6h2"/></svg>Instalar V0.12</button><small id="installHelp" role="status" hidden></small></div><div id="heading"></div><div id="zoom" hidden><button id="minus">−</button> <button id="plus">+</button><div style="font-size:13px"><span style="color:#ff941f">● Original</span> · <span style="color:#00cce5">● Modificado</span></div></div></header><main id="menu"></main><div id="status"></div><div id="view" hidden><div id="sheet"></div><div id="notesBox"><label for="notes">Comentarios (opcional)</label><textarea id="notes" placeholder="Escribe aquí tus comentarios"></textarea></div></div><footer id="actions" hidden><button id="save">Guardar</button><button id="cancel" style="border-color:#ff941f">Cancelar</button></footer><script type="module">import * as p from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';const $=id=>document.getElementById(id);let page,fields=[],a={},r={},scale=1,key='',busy=false,car,source='',fingerprint='',currentTemplateHash='';const status=t=>$('status').textContent=t;const garageKey='jacrc:garage:setup-test:v1';const read=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const cars=()=>read(garageKey,read('jacrc:garage:v1',[]));const name=c=>[c.brand,c.model,c.year,c.surface,c.nickname].filter(Boolean).join(' · ');const menu=$('menu');function screen(title){menu.hidden=false;$('view').hidden=true;$('actions').hidden=true;$('zoom').hidden=true;menu.replaceChildren();menu.dataset.view='standard';$('heading').textContent=title;status('')}
+
+/* Guided, catalogue-driven vehicle selector – only on Add car. */
+#menu[data-view="add-car"]{padding-top:10px;padding-bottom:24px}
+.add-section{margin:0 0 23px}
+.add-section h3{margin:0 0 11px;font-size:16px;font-weight:720;letter-spacing:-.15px;color:#e5f2fa}
+.add-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+main .add-brand{margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;position:relative;min-width:0;min-height:98px;padding:12px 8px;text-align:center;border:1px solid #304b5a;background:linear-gradient(145deg,#172e3c,#102330);border-radius:14px}
+.add-brand .brand-mark{width:100%;height:45px;padding:6px;border:0;border-radius:6px;max-width:180px}
+.add-brand .brand-mark img{max-height:100%}
+.add-brand .brand-mark.brand-YOKOMO,.add-brand .brand-mark.brand-ASSOCIATED{background:transparent}
+.add-brand .brand-count{font-size:11px;color:#abc0cc;font-weight:500;line-height:1.3}
+.add-brand[data-selected="true"],.add-model[data-selected="true"],.add-choice[data-selected="true"]{border:2px solid #35dcea!important;background:#143d49!important;box-shadow:0 0 0 2px #35dcea17}
+.add-brand[data-selected="true"]::after,.add-model[data-selected="true"]::after{content:'✓';position:absolute;top:7px;right:7px;border-radius:50%;background:#32dbe8;color:#07202a;width:21px;height:21px;font-weight:850;font-size:13px;text-align:center;line-height:21px;z-index:2;box-shadow:0 1px 5px #0007}
+.add-model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+main .add-model{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;text-align:left;margin:0;padding:0;overflow:hidden;border:1px solid #304b5a;background:#132936;border-radius:14px}
+.add-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:1.65;background:#0a1a24;overflow:hidden;width:100%;border-radius:12px 12px 0 0}
+.add-photo[data-brand="ASSOCIATED"]{background:#fff}
+.add-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.add-model-info{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;width:100%;min-height:59px}
+.add-model-title{font-size:16px;line-height:1.2;font-weight:760;overflow-wrap:anywhere;letter-spacing:-.2px}
+.add-model-meta{font-size:11px;line-height:1.35;color:#a8c0ce;font-weight:550}
+.add-model-preview{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:12px;border:1px solid #2a4656;border-radius:12px;background:#102633}
+.add-model-preview .brand-mark{width:98px;height:36px;flex:none;padding:6px}
+.add-model-preview strong{font-size:15px;overflow-wrap:anywhere}
+.add-choices{display:flex;gap:9px;flex-wrap:wrap}
+main .add-choice{width:auto;min-width:74px;min-height:45px;flex:1 1 auto;padding:10px 13px;margin:0;text-align:center;font-size:14px;font-weight:650;border:1px solid #345160;background:#102632;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-choice[data-selected="true"]::before{content:'✓';color:#55ecf5;font-weight:850}
+.add-surface .add-choice{flex:1 1 43%;padding:12px 9px}
+.add-note{display:block;color:#a1b9c9;font-size:12px;line-height:1.5;margin:8px 0 0}
+.add-details{padding:16px;background:#102633;border:1px solid #294454;border-radius:16px}
+.add-details .add-section:last-child{margin-bottom:0}
+.add-details input{min-height:46px;padding:12px 14px;margin:0;background:#091b27;color:white;border:1px solid #385464;border-radius:9px;width:100%;font-size:16px}
+.add-summary{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border:1px solid #2a5263;background:#102f3b;border-radius:12px;margin:0 0 14px}
+.add-summary strong{font-size:17px;font-weight:750}.add-summary small{font-size:12px;color:#b1d3de}
+.add-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:12px}
+main .add-actions button{margin:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px;min-height:49px;font-weight:700}
+main .add-actions .add-save{background:#1e7180;border-color:#42d7e6;color:#f0ffff}
+main .add-actions .add-save:disabled{background:#1b2931;border-color:#36424b;color:#7e929c;opacity:.8;cursor:not-allowed}
+main .add-actions .add-save:not(:disabled):hover{background:#248997}
+.add-save svg{width:20px;height:20px;flex-shrink:0}
+@media(min-width:650px){.add-model-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.add-brand{min-height:112px!important}.add-brand .brand-mark{height:52px!important}.add-surface .add-choice{flex-basis:auto}}
+@media(max-width:350px){.add-brand-grid{gap:7px}main .add-brand{min-height:88px;padding:9px 5px}.add-model-grid{gap:8px}.add-model-title{font-size:14px}.add-model-meta{font-size:10px}.add-details{padding:12px}}
+</style><script src="/setup-v012/install.js?v=2" defer></script></head><body><header><div class="masthead"><img src="/assets/icons/setup-192.png?v=2" alt="" class="appmark"><div class="appname">JAC<span>RC</span> <b>SETUP</b></div><small class="version">V0.12<br>PRUEBAS</small></div><div id="installArea" hidden><button type="button" id="installApp" aria-controls="installHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 5v8m-3-3 3 3 3-3m-4 6h2"/></svg>Instalar V0.12</button><small id="installHelp" role="status" hidden></small></div><div id="heading"></div><div id="zoom" hidden><button id="minus">−</button> <button id="plus">+</button><div style="font-size:13px"><span style="color:#ff941f">● Original</span> · <span style="color:#00cce5">● Modificado</span></div></div></header><main id="menu"></main><div id="status"></div><div id="view" hidden><div id="sheet"></div><div id="notesBox"><label for="notes">Comentarios (opcional)</label><textarea id="notes" placeholder="Escribe aquí tus comentarios"></textarea></div></div><footer id="actions" hidden><button id="save">Guardar</button><button id="cancel" style="border-color:#ff941f">Cancelar</button></footer><script type="module">import * as p from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';const $=id=>document.getElementById(id);let page,fields=[],a={},r={},scale=1,key='',busy=false,car,source='',fingerprint='',currentTemplateHash='';const status=t=>$('status').textContent=t;const garageKey='jacrc:garage:setup-test:v1';const read=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const cars=()=>read(garageKey,read('jacrc:garage:v1',[]));const name=c=>[c.brand,c.model,c.year,c.kitEdition,c.surface,c.nickname].filter(Boolean).join(' · ');const menu=$('menu');function screen(title){menu.hidden=false;$('view').hidden=true;$('actions').hidden=true;$('zoom').hidden=true;menu.replaceChildren();menu.dataset.view='standard';$('heading').textContent=title;status('')}
 function button(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;menu.append(b);return b}
 const icons={
  car:'<path d="M3 16v-4l2.2-2.5L7 5h10l1.8 4.5L21 12v4M3 12h18M6 17v2H3v-2m15 0v2h3v-2M6.5 14.5h2m7 0h2"/><path d="M3 17h18"/>',
@@ -69,12 +111,95 @@ function element(tag,cls,value){const e=document.createElement(tag);e.className=
 function tile(parent,label,kind,fn,detail='',type=''){const b=element('button','tile '+type);b.type='button';b.onclick=fn;const copy=element('span','tile-copy');copy.append(element('strong','',label));if(detail)copy.append(element('span','tile-detail',detail));b.append(icon(kind),copy);if(type==='tile-primary')b.append(element('span','tile-arrow','›'));parent.append(b);return b}
 const brandFiles={XRAY:'xray',YOKOMO:'yokomo',ASSOCIATED:'associated'};
 function brandMark(brand){const key=String(brand).toUpperCase(),mark=element('span','brand-mark brand-'+key);if(brandFiles[key]){const img=document.createElement('img');img.src='/setup/visual-v012/'+brandFiles[key]+'.png';img.alt=key==='ASSOCIATED'?'Team Associated':key;mark.append(img)}else mark.textContent=brand;return mark}
-function vehicleButton(parent,c,fn){const b=element('button','vehicle');b.type='button';b.onclick=fn;const info=element('span','vehicle-info');info.append(element('strong','vehicle-model',[c.model,c.year].filter(Boolean).join(' ')),element('span','vehicle-detail',[c.surface,c.nickname].filter(Boolean).join(' · ')));b.append(brandMark(c.brand),info,element('span','tile-arrow','›'));parent.append(b)}
+function vehicleButton(parent,c,fn){const b=element('button','vehicle');b.type='button';b.onclick=fn;const info=element('span','vehicle-info');info.append(element('strong','vehicle-model',[c.model,c.year].filter(Boolean).join(' ')),element('span','vehicle-detail',[c.kitEdition,c.surface,c.nickname].filter(Boolean).join(' · ')));b.append(brandMark(c.brand),info,element('span','tile-arrow','›'));parent.append(b)}
 function home(){garage()}
 function selectCar(){screen('Seleccionar coche');menu.dataset.view='vehicles';const list=element('div','vehicles');for(const c of cars())vehicleButton(list,c,()=>{car=c;carMenu()});menu.append(list);if(!cars().length)status('Todavía no tienes coches. Añade uno en Mi garaje.');button('Atrás',garage).className='back-button'}
 function garage(){screen('Mi garaje');menu.dataset.view='home';const grid=element('div','home-grid'),count=cars().length;tile(grid,'Seleccionar coche','car',selectCar,count+(count===1?' coche en tu garaje':' coches en tu garaje'),'tile-primary');tile(grid,'Añadir coche','add',()=>form());tile(grid,'Modificar coche','edit',()=>manageCars(false));tile(grid,'Eliminar coche','trash',()=>manageCars(true),'','tile-danger');tile(grid,'Biblioteca de hojas','library',importLibrary,'','tile-library');menu.append(grid);const brands=element('section','brands'),strip=element('div','brand-strip');brands.append(element('div','brands-label','Marcas disponibles'));for(const brand of ['XRAY','YOKOMO','ASSOCIATED'])strip.append(brandMark(brand));brands.append(strip);menu.append(brands,element('small','trial-note','Versión de pruebas. Los cambios del garaje y los setups no modifican tus datos habituales.'))}
 function manageCars(remove){screen(remove?'Eliminar coche':'Modificar coche');menu.dataset.view='vehicles';const list=element('div','vehicles');if(!cars().length)status('No tienes coches en el garaje.');for(const c of cars())vehicleButton(list,c,()=>{if(!remove){form(c);return}if(confirm('¿Eliminar '+name(c)+' del garaje? Sus reglajes quedarán archivados en el dispositivo.')){write(garageKey,cars().filter(x=>x.id!==c.id));garage()}});menu.append(list);button('Atrás',garage).className='back-button'}
+const modelVisuals={
+ XRAY:{XB2:{photo:'xb2',class:'1/10 · 2WD',sample:'2026'},XB4:{photo:'xb4',class:'1/10 · 4WD',sample:'2026'},XB8E:{photo:'xb8e',class:'1/8 · 4WD',sample:'2026'}},
+ YOKOMO:{'SO 2.0':{photo:'so20',class:'1/10 · 2WD'},'SO 3.0':{photo:'so30',class:'1/10 · 2WD'}},
+ ASSOCIATED:{RC10B7:{photo:'b7',class:'1/10 · 2WD'},RC10B7D:{photo:'b7d',class:'1/10 · 2WD'},'RC10B7.1':{photo:'b71',class:'1/10 · 2WD'},'RC10B7.1D':{photo:'b71d',class:'1/10 · 2WD'},RC10B84:{photo:'b84',class:'1/10 · 4WD'},'RC10B84.1':{photo:'b841',class:'1/10 · 4WD'}}
+};
+const surfaceLabels={Carpet:'Moqueta',Dirt:'Tierra',Astro:'Césped artificial'};
+const carFamily=e=>e.brand==='XRAY'&&e.model.startsWith('XB8E ')?'XB8E':e.model;
+const manufacturerName=brand=>({XRAY:'XRAY',YOKOMO:'Yokomo',ASSOCIATED:'Team Associated'}[brand]||brand);
+function addCarForm(){
+ screen('Añadir coche');menu.dataset.view='add-car';
+ const items=Object.values(catalog);
+ const distinct=arr=>[...new Set(arr)].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+ const order=['XRAY','YOKOMO','ASSOCIATED'];
+ const brands=distinct(items.map(e=>e.brand)).sort((a,b)=>(order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b)));
+ const state={brand:'',family:'',year:'',model:'',kitEdition:'',surface:'',nickname:''};
+ function entries(){return items.filter(e=>e.brand===state.brand&&carFamily(e)===state.family&&e.year===state.year)}
+ function availableYears(){return distinct(items.filter(e=>e.brand===state.brand&&carFamily(e)===state.family).map(e=>e.year)).reverse()}
+ function selectionButton(cls,txt,selected,fn){const b=element('button',cls,txt);b.type='button';b.dataset.selected=selected?'true':'false';b.setAttribute('aria-pressed',String(selected));b.onclick=fn;return b}
+ function section(parent,title,cls=''){const s=element('section','add-section '+cls);s.append(element('h3','',title));parent.append(s);return s}
+ function choiceGroup(parent,options,selected,onchange){const row=element('div','add-choices');for(const opt of options)row.append(selectionButton('add-choice',opt.label,opt.value===selected,()=>{onchange(opt.value);render()}));parent.append(row)}
+ function setYear(year){state.year=year;state.kitEdition='';const candidates=entries();state.model=candidates.length===1?candidates[0].model:''}
+ function selectBrand(brand){if(state.brand===brand)return;state.brand=brand;state.family=state.year=state.model=state.kitEdition='';render()}
+ function selectFamily(family){if(state.family===family)return;state.family=family;state.year=state.model=state.kitEdition='';const years=availableYears();if(years.length===1)setYear(years[0]);render();if(innerWidth<650)document.getElementById('add-year-section')?.scrollIntoView?.({block:'nearest',behavior:'smooth'})}
+ function modelCard(brand,family){
+  const v=modelVisuals[brand]?.[family],b=selectionButton('add-model','',state.family===family,()=>selectFamily(family));
+  const photo=element('span','add-photo');photo.dataset.brand=brand;
+  if(v?.photo){const img=document.createElement('img');img.src='/setup-v012/models/'+v.photo+'.jpg';img.alt='';img.loading='lazy';img.onerror=()=>{img.hidden=true;photo.append(icon('car'))};photo.append(img)}else photo.append(icon('car'));
+  const info=element('span','add-model-info');info.append(element('strong','add-model-title',family));
+  const years=distinct(items.filter(e=>e.brand===brand&&carFamily(e)===family).map(e=>e.year));
+  const meta=[v?.class,years.length===1?years[0]:years[0]+'–'+years[years.length-1]].filter(Boolean).join(' · ');
+  info.append(element('span','add-model-meta',meta));
+  if(v?.sample&&years.length>1)info.append(element('span','add-model-meta','Foto: edición '+v.sample));
+  b.append(photo,info);return b
+ }
+ function valid(){return entries().some(e=>e.model===state.model)}
+ function render(){
+  menu.replaceChildren();
+  const makers=section(menu,'Fabricante'),brandGrid=element('div','add-brand-grid');
+  for(const brand of brands){const b=selectionButton('add-brand','',state.brand===brand,()=>selectBrand(brand));
+    const count=new Set(items.filter(e=>e.brand===brand).map(carFamily)).size;
+    b.setAttribute('aria-label',manufacturerName(brand));b.append(brandMark(brand),element('span','brand-count',count+(count===1?' modelo':' modelos')));brandGrid.append(b)
+  }
+  makers.append(brandGrid);
+  if(state.brand){
+   const models=section(menu,'Modelo'),grid=element('div','add-model-grid');
+   const latest=family=>Math.max(...items.filter(e=>e.brand===state.brand&&carFamily(e)===family).map(e=>Number(e.year)));
+   const families=distinct(items.filter(e=>e.brand===state.brand).map(carFamily)).sort((a,b)=>latest(b)-latest(a)||a.localeCompare(b,'es',{numeric:true}));
+   for(const family of families)grid.append(modelCard(state.brand,family));models.append(grid);
+   if(state.family){
+    const years=availableYears(),yearSection=section(menu,'Año');yearSection.id='add-year-section';
+    choiceGroup(yearSection,years.map(v=>({label:v,value:v})),state.year,setYear);
+    const candidates=entries();
+    if(state.year&&state.brand==='XRAY'&&state.family==='XB8E'){
+     const type=section(menu,'Tipo de tren delantero');
+     if(candidates.length>1){choiceGroup(type,candidates.map(e=>({label:e.model.endsWith('C-HUB')?'C-Hub':'Pivot Ball',value:e.model})),state.model,v=>{state.model=v})}
+     else if(candidates.length===1){const label=state.model.endsWith('C-HUB')?'C-Hub':'Pivot Ball';type.append(element('span','add-model-preview',label))}
+    }
+    if(valid()&&state.brand==='XRAY'&&['XB2','XB4'].includes(state.family)){
+     const kit=section(menu,'Edición del kit (opcional)');
+     choiceGroup(kit,[{label:'Carpet Edition',value:'Carpet Edition'},{label:'Dirt Edition',value:'Dirt Edition'},{label:'No indicada',value:''}],state.kitEdition,v=>{state.kitEdition=v});
+    }
+    if(valid()){
+     const details=element('div','add-details');menu.append(details);
+     const surface=section(details,'Superficie habitual (opcional)','add-surface');
+     choiceGroup(surface,[{label:'Moqueta',value:'Carpet'},{label:'Tierra',value:'Dirt'},{label:'Césped artificial',value:'Astro'},{label:'Sin indicar',value:''}],state.surface,v=>{state.surface=v});
+     surface.append(element('small','add-note','Solo ordena los reglajes de fábrica por superficie; no cambia el modelo ni la edición.'));
+     const nick=section(details,'Apodo (opcional)');const input=document.createElement('input');input.type='text';input.value=state.nickname;input.placeholder='Ej. Mi XB4';input.setAttribute('aria-label','Apodo (opcional)');input.oninput=()=>{state.nickname=input.value};nick.append(input);
+    }
+   }
+  }
+  if(valid()){
+   const summary=element('div','add-summary');summary.append(element('strong','',manufacturerName(state.brand)+' '+state.model+' '+state.year),element('small','',[state.kitEdition,state.surface?'Pista: '+surfaceLabels[state.surface]:''].filter(Boolean).join(' · ')||'Sin superficie habitual indicada'));menu.append(summary);
+  }
+  const actions=element('div','add-actions'),cancel=element('button','', 'Cancelar'),save=element('button','add-save','Guardar coche');cancel.type=save.type='button';cancel.onclick=garage;save.disabled=!valid();save.onclick=()=>{
+   if(!valid()){status('Selecciona el fabricante, el modelo y el año.');return}
+   const v={id:crypto.randomUUID(),brand:state.brand,model:state.model,year:state.year,surface:state.surface,nickname:state.nickname.trim()};
+   if(state.kitEdition)v.kitEdition=state.kitEdition;
+   write(garageKey,[...cars(),v]);car=v;garage()
+  };actions.append(cancel,save);menu.append(actions);
+ }
+ render()
+}
 function form(c){
+ if(!c){addCarForm();return}
  screen(c?'Modificar coche':'Añadir coche');
  function field(label,values,value){
   const l=document.createElement('label');l.textContent=label;const e=document.createElement(values?'select':'input');if(values)for(const v of values)e.add(new Option(v,v));e.value=value||'';l.append(e);menu.append(l);return e
@@ -84,14 +209,14 @@ function form(c){
  const distinct=arr=>[...new Set(arr)].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
  const brands=distinct([...items.map(e=>e.brand),...(c?[c.brand||'XRAY']:[])]);
  const b=field('Marca',brands,c?.brand||brands[0]);
- const m=field('Modelo',[],''),y=field('Año',[],''),s=field('Versión',['Carpet','Dirt','Astro'],c?.surface||'Carpet'),n=field('Apodo (opcional)',null,c?.nickname);
+ const m=field('Modelo',[],''),y=field('Año',[],''),s=field('Superficie habitual',['','Carpet','Dirt','Astro'],c?.surface||''),n=field('Apodo (opcional)',null,c?.nickname);
  function years(preferred){const ys=distinct([...items.filter(e=>e.brand===b.value&&e.model===m.value).map(e=>e.year),...(c?[c.year]:[])]);fill(y,ys,preferred)}
  function models(preferred,year){const ms=distinct([...items.filter(e=>e.brand===b.value).map(e=>e.model),...(c?[c.model]:[])]);fill(m,ms,preferred);years(year)}
  models(c?.model||'XB4',c?.year||'2025');b.onchange=()=>models();m.onchange=()=>years();
- if(c){b.disabled=m.disabled=y.disabled=s.disabled=true}
+ if(c){b.disabled=m.disabled=y.disabled=s.disabled=true;if(c.kitEdition){const kit=field('Edición del kit',null,c.kitEdition);kit.disabled=true}}
  button('Guardar coche',()=>{
   if(!b.value||!m.value||!y.value){status('Selecciona una marca, un modelo y un año.');return}
-  const v={id:c?.id||crypto.randomUUID(),brand:b.value,model:m.value,year:y.value,surface:s.value,nickname:n.value.trim()};
+  const v={...c,id:c?.id||crypto.randomUUID(),brand:b.value,model:m.value,year:y.value,surface:s.value,nickname:n.value.trim()};
   write(garageKey,[...cars().filter(x=>x.id!==v.id),v]);car=v;garage()
  });button('Cancelar',garage)
 }
