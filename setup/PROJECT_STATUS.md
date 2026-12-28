@@ -105,3 +105,8 @@ Se incorporan RC10B84 / 2025 (4WD, Kit Carpet, #90050), RC10B7 / 2024 (2WD, Kit 
 ### Instalación de la vista previa V0.12 en Android
 
 Se habilita una PWA independiente mediante `manifest-v012.webmanifest`, `install-v012.js` y `sw-v012.js`. Identidad de aplicación y ámbito específicos de V0.12, sin modificar la instalación, manifiesto, servicio ni HTML de V0.11. Botón «Instalar V0.12» en el menú principal cuando se abre en navegador; utiliza el diálogo nativo y muestra instrucciones alternativas para Chrome si no se ofrece el diálogo. Conserva el mismo dominio, las claves de garaje y setups y el editor. No borra almacenamiento ni añade caché. Prueba de sintaxis y lógica de instalación aprobada; confirmación real del diálogo e instalación en Pixel pendiente de Javier.
+
+
+### 29/12/2026 — Instalación independiente con alcance exclusivo
+
+El usuario confirma que Chrome ha creado un acceso directo con insignia del navegador, no un WebAPK. Se elimina una posible interferencia con el ámbito de la V0.11: la V0.12 pasa a ofrecerse en `/setup-v012/`, con manifiesto, identificador y servicio propios en una ruta disjunta de `/setup/`. Se preservan las rutas del catálogo, PDF y caché de PDF en `/setup/`, las claves de garaje y setups, y los tres logotipos. V0.11 y su instalación no se tocan, tampoco se elimina la vista previa anterior. Pruebas de regresión de los 29 reglajes y del garaje, y de lógica del diálogo de instalación satisfactorias. La creación efectiva del WebAPK sigue dependiendo de Chrome/Android; pendiente confirmación de icono sin insignia en el Pixel.
