@@ -121,7 +121,7 @@ main .car-profile .edit-trigger{width:45px;height:45px;padding:0;margin:0;displa
 #menu[data-view="edit-car"] .add-actions{margin-top:0}
 @media(min-width:650px){#menu[data-view="home"] .home-grid .tile{min-height:165px!important}}
 @media(max-width:350px){#menu[data-view="home"] .home-grid .tile{min-height:128px;padding:12px 7px}.car-profile{grid-template-columns:78px minmax(0,1fr) auto;padding:10px;gap:9px}.car-profile[data-editing="true"]{grid-template-columns:78px minmax(0,1fr)}.car-profile .brand-mark{height:46px;padding:5px}.car-profile-model{font-size:17px}}
-</style><script src="/setup-v012/install.js?v=2" defer></script></head><body><header><div class="masthead"><img src="/assets/icons/setup-192.png?v=2" alt="" class="appmark"><div class="appname">JAC<span>RC</span> <b>SETUP</b></div><small class="version">V0.12<br>PRUEBAS</small></div><div id="installArea" hidden><button type="button" id="installApp" aria-controls="installHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 5v8m-3-3 3 3 3-3m-4 6h2"/></svg>Instalar V0.12</button><small id="installHelp" role="status" hidden></small></div><div id="heading"></div><div id="zoom" hidden><button id="minus">−</button> <button id="plus">+</button><div style="font-size:13px"><span style="color:#ff941f">● Original</span> · <span style="color:#00cce5">● Modificado</span></div></div></header><main id="menu"></main><div id="status"></div><div id="view" hidden><div id="sheet"></div><div id="notesBox"><label for="notes">Comentarios (opcional)</label><textarea id="notes" placeholder="Escribe aquí tus comentarios"></textarea></div></div><footer id="actions" hidden><button id="save">Guardar</button><button id="cancel" style="border-color:#ff941f">Cancelar</button></footer><script type="module">import * as p from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';const $=id=>document.getElementById(id);let page,fields=[],a={},r={},scale=1,key='',busy=false,car,source='',fingerprint='',currentTemplateHash='';const status=t=>$('status').textContent=t;const garageKey='jacrc:garage:setup-test:v1';const read=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const cars=()=>read(garageKey,read('jacrc:garage:v1',[]));const name=c=>[c.brand,c.model,c.year,c.kitEdition,c.surface,c.nickname].filter(Boolean).join(' · ');const menu=$('menu');function screen(title){menu.hidden=false;$('view').hidden=true;$('actions').hidden=true;$('zoom').hidden=true;menu.replaceChildren();menu.dataset.view='standard';$('heading').textContent=title;status('')}
+</style><script src="/setup-v012/install.js?v=2" defer></script></head><body><header><div class="masthead"><img src="/assets/icons/setup-192.png?v=2" alt="" class="appmark"><div class="appname">JAC<span>RC</span> <b>SETUP</b></div><small class="version">V0.12<br>PRUEBAS</small></div><div id="installArea" hidden><button type="button" id="installApp" aria-controls="installHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 5v8m-3-3 3 3 3-3m-4 6h2"/></svg>Instalar V0.12</button><small id="installHelp" role="status" hidden></small></div><div id="heading"></div><div id="zoom" hidden><button id="minus">−</button> <button id="plus">+</button><div style="font-size:13px"><span style="color:#ff941f">● Original</span> · <span style="color:#00cce5">● Modificado</span></div></div></header><main id="menu"></main><div id="status"></div><div id="view" hidden><div id="sheet"></div><div id="notesBox"><label for="notes">Comentarios (opcional)</label><textarea id="notes" placeholder="Escribe aquí tus comentarios"></textarea></div></div><footer id="actions" hidden><button id="save">Guardar</button><button id="cancel" style="border-color:#ff941f">Cancelar</button></footer><script type="module">import * as p from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';const $=id=>document.getElementById(id);let page,fields=[],a={},r={},scale=1,key='',busy=false,car,source='',fingerprint='',currentTemplateHash='';const status=t=>$('status').textContent=t;const garageKey='jacrc:garage:setup-test:v1';const read=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const cars=()=>read(garageKey,read('jacrc:garage:v1',[]));const name=c=>[c.brand,c.model,c.year,kitLabel(c.kitEdition),surfaceLabel(c.surface),c.nickname].filter(Boolean).join(' · ');const menu=$('menu');function screen(title){menu.hidden=false;$('view').hidden=true;$('actions').hidden=true;$('zoom').hidden=true;menu.replaceChildren();menu.dataset.view='standard';$('heading').textContent=title;status('')}
 function button(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;menu.append(b);return b}
 const icons={
  car:'<path d="M3 16v-4l2.2-2.5L7 5h10l1.8 4.5L21 12v4M3 12h18M6 17v2H3v-2m15 0v2h3v-2M6.5 14.5h2m7 0h2"/><path d="M3 17h18"/>',
@@ -135,7 +135,7 @@ function element(tag,cls,value){const e=document.createElement(tag);e.className=
 function tile(parent,label,kind,fn,detail='',type=''){const b=element('button','tile '+type);b.type='button';b.onclick=fn;const copy=element('span','tile-copy');copy.append(element('strong','',label));if(detail)copy.append(element('span','tile-detail',detail));b.append(icon(kind),copy);if(type==='tile-primary')b.append(element('span','tile-arrow','›'));parent.append(b);return b}
 const brandFiles={XRAY:'xray',YOKOMO:'yokomo',ASSOCIATED:'associated'};
 function brandMark(brand){const key=String(brand).toUpperCase(),mark=element('span','brand-mark brand-'+key);if(brandFiles[key]){const img=document.createElement('img');img.src='/setup/visual-v012/'+brandFiles[key]+'.png';img.alt=key==='ASSOCIATED'?'Team Associated':key;mark.append(img)}else mark.textContent=brand;return mark}
-function vehicleButton(parent,c,fn){const b=element('button','vehicle');b.type='button';b.onclick=fn;const info=element('span','vehicle-info');info.append(element('strong','vehicle-model',[c.model,c.year].filter(Boolean).join(' ')),element('span','vehicle-detail',[c.kitEdition,c.surface,c.nickname].filter(Boolean).join(' · ')));b.append(brandMark(c.brand),info,element('span','tile-arrow','›'));parent.append(b)}
+function vehicleButton(parent,c,fn){const b=element('button','vehicle');b.type='button';b.onclick=fn;const info=element('span','vehicle-info');info.append(element('strong','vehicle-model',[c.model,c.year].filter(Boolean).join(' ')),element('span','vehicle-detail',[kitLabel(c.kitEdition),surfaceLabel(c.surface),c.nickname].filter(Boolean).join(' · ')));b.append(brandMark(c.brand),info,element('span','tile-arrow','›'));parent.append(b)}
 function home(){garage()}
 function selectCar(){screen('Seleccionar coche');menu.dataset.view='vehicles';const list=element('div','vehicles');for(const c of cars())vehicleButton(list,c,()=>{car=c;carMenu()});menu.append(list);if(!cars().length)status('Todavía no tienes coches. Añade uno en Mi garaje.');button('Atrás',garage).className='back-button'}
 function garage(){screen('Mi garaje');menu.dataset.view='home';const grid=element('div','home-grid'),count=cars().length;tile(grid,'Seleccionar coche','car',selectCar,count+(count===1?' coche en tu garaje':' coches en tu garaje'),'tile-primary');tile(grid,'Añadir coche','add',()=>form());tile(grid,'Eliminar coche','trash',removeCars,'','tile-danger');tile(grid,'Biblioteca de hojas','library',importLibrary,'','tile-library');menu.append(grid);const brands=element('section','brands'),strip=element('div','brand-strip');brands.append(element('div','brands-label','Marcas disponibles'));for(const brand of ['XRAY','YOKOMO','ASSOCIATED'])strip.append(brandMark(brand));brands.append(strip);menu.append(brands,element('small','trial-note','Versión de pruebas. Los cambios del garaje y los setups no modifican tus datos habituales.'))}
@@ -146,6 +146,18 @@ const modelVisuals={
  ASSOCIATED:{RC10B7:{photo:'b7',class:'1/10 · 2WD'},RC10B7D:{photo:'b7d',class:'1/10 · 2WD'},'RC10B7.1':{photo:'b71',class:'1/10 · 2WD'},'RC10B7.1D':{photo:'b71d',class:'1/10 · 2WD'},RC10B84:{photo:'b84',class:'1/10 · 4WD'},'RC10B84.1':{photo:'b841',class:'1/10 · 4WD'}}
 };
 const surfaceLabels={Carpet:'Moqueta',Dirt:'Tierra',Astro:'Césped artificial'};
+const kitLabels={'Carpet Edition':'Edición moqueta','Dirt Edition':'Edición tierra'};
+function spanishSurfaceText(value){return String(value??'')
+ .replace(/\bCarpet Edition\b/gi,'Edición moqueta')
+ .replace(/\bDirt Edition\b/gi,'Edición tierra')
+ .replace(/\bKit Carpet\b/gi,'Kit de moqueta')
+ .replace(/\bKit Dirt\b/gi,'Kit de tierra')
+ .replace(/\bCarpet\b/gi,'Moqueta')
+ .replace(/\bDirt\b/gi,'Tierra')
+ .replace(/\bAstro(?:Turf)?\b/gi,'Césped artificial')}
+const surfaceLabel=value=>surfaceLabels[value]||spanishSurfaceText(value);
+const kitLabel=value=>kitLabels[value]||spanishSurfaceText(value);
+const presetLabel=preset=>spanishSurfaceText(preset.label);
 const carFamily=e=>e.brand==='XRAY'&&e.model.startsWith('XB8E ')?'XB8E':e.model;
 const manufacturerName=brand=>({XRAY:'XRAY',YOKOMO:'Yokomo',ASSOCIATED:'Team Associated'}[brand]||brand);
 function addCarForm(){
@@ -199,7 +211,7 @@ function addCarForm(){
     }
     if(valid()&&state.brand==='XRAY'&&['XB2','XB4'].includes(state.family)){
      const kit=section(menu,'Edición del kit (opcional)');
-     choiceGroup(kit,[{label:'Carpet Edition',value:'Carpet Edition'},{label:'Dirt Edition',value:'Dirt Edition'},{label:'No indicada',value:''}],state.kitEdition,v=>{state.kitEdition=v});
+     choiceGroup(kit,[{label:kitLabel('Carpet Edition'),value:'Carpet Edition'},{label:kitLabel('Dirt Edition'),value:'Dirt Edition'},{label:'No indicada',value:''}],state.kitEdition,v=>{state.kitEdition=v});
     }
     if(valid()){
      const details=element('div','add-details');menu.append(details);
@@ -211,7 +223,7 @@ function addCarForm(){
    }
   }
   if(valid()){
-   const summary=element('div','add-summary');summary.append(element('strong','',manufacturerName(state.brand)+' '+state.model+' '+state.year),element('small','',[state.kitEdition,state.surface?'Pista: '+surfaceLabels[state.surface]:''].filter(Boolean).join(' · ')||'Sin superficie habitual indicada'));menu.append(summary);
+   const summary=element('div','add-summary');summary.append(element('strong','',manufacturerName(state.brand)+' '+state.model+' '+state.year),element('small','',[kitLabel(state.kitEdition),state.surface?'Pista: '+surfaceLabel(state.surface):''].filter(Boolean).join(' · ')||'Sin superficie habitual indicada'));menu.append(summary);
   }
   const actions=element('div','add-actions'),cancel=element('button','', 'Cancelar'),save=element('button','add-save','Guardar coche');cancel.type=save.type='button';cancel.onclick=garage;save.disabled=!valid();save.onclick=()=>{
    if(!valid()){status('Selecciona el fabricante, el modelo y el año.');return}
@@ -227,8 +239,8 @@ function carProfile(c,editing=false){
  const info=element('div','car-profile-copy');
  info.append(element('strong','car-profile-model',[c.model,c.year].filter(Boolean).join(' ')));
  if(!editing&&c.nickname)info.append(element('span','car-profile-nick',c.nickname));
- if(!editing&&c.kitEdition)info.append(element('span','car-profile-detail',c.kitEdition));
- if(!editing&&c.surface)info.append(element('span','car-profile-detail','Pista: '+(surfaceLabels[c.surface]||c.surface)));
+ if(!editing&&c.kitEdition)info.append(element('span','car-profile-detail',kitLabel(c.kitEdition)));
+ if(!editing&&c.surface)info.append(element('span','car-profile-detail','Pista: '+surfaceLabel(c.surface)));
  wrap.append(brandMark(c.brand),info);
  if(!editing){const b=element('button','edit-trigger');b.type='button';b.setAttribute('aria-label','Editar datos del coche');b.title='Editar datos del coche';b.append(icon('edit'));b.onclick=()=>editCarForm(c);wrap.append(b)}
  return wrap
@@ -246,7 +258,7 @@ function editCarForm(c){
   for(const opt of options){const b=element('button','add-choice',opt.label);b.type='button';b.dataset.selected=String(opt.value===selected);b.setAttribute('aria-pressed',String(opt.value===selected));b.onclick=()=>{setValue(opt.value);render()};row.append(b)}
   parent.append(row)
  }
- function optionsWithCurrent(options,current){return current&&!options.some(o=>o.value===current)?[{label:'Actual: '+current,value:current},...options]:options}
+ function optionsWithCurrent(options,current){return current&&!options.some(o=>o.value===current)?[{label:'Actual: '+spanishSurfaceText(current),value:current},...options]:options}
  function render(){
   menu.replaceChildren();
   menu.append(carProfile(original,true));
@@ -254,7 +266,7 @@ function editCarForm(c){
   const nick=section(details,'Apodo (opcional)');const input=document.createElement('input');input.type='text';input.value=state.nickname;input.placeholder='Ej. Mi XB4';input.setAttribute('aria-label','Apodo (opcional)');input.oninput=()=>{state.nickname=input.value};nick.append(input);
   if(kitEditable){
    const kit=section(details,'Edición del kit (opcional)');
-   choiceGroup(kit,optionsWithCurrent([{label:'Carpet Edition',value:'Carpet Edition'},{label:'Dirt Edition',value:'Dirt Edition'},{label:'No indicada',value:''}],state.kitEdition),state.kitEdition,v=>{state.kitEdition=v});
+   choiceGroup(kit,optionsWithCurrent([{label:kitLabel('Carpet Edition'),value:'Carpet Edition'},{label:kitLabel('Dirt Edition'),value:'Dirt Edition'},{label:'No indicada',value:''}],state.kitEdition),state.kitEdition,v=>{state.kitEdition=v});
   }
   const surface=section(details,'Superficie habitual (opcional)','add-surface');
   choiceGroup(surface,optionsWithCurrent([{label:'Moqueta',value:'Carpet'},{label:'Tierra',value:'Dirt'},{label:'Césped artificial',value:'Astro'},{label:'Sin indicar',value:''}],state.surface),state.surface,v=>{state.surface=v});
@@ -323,7 +335,7 @@ function newSetup(){
  const e=templateFor();
  if(e?.presets?.length){
    const ordered=[...e.presets].sort((a,b)=>Number(b.surface===car.surface)-Number(a.surface===car.surface));
-   for(const preset of ordered)button('Fábrica · '+preset.label,()=>pickPDF(null,preset));
+   for(const preset of ordered)button('Fábrica · '+presetLabel(preset),()=>pickPDF(null,preset));
    button('Hoja en blanco',()=>pickPDF(null,null));
  }else{
    const t=document.createElement('p');t.textContent=e?'Actualmente solo disponemos de la hoja en blanco de este modelo.':'Aún no tenemos una hoja oficial comprobada de este modelo.';menu.append(t);
@@ -411,7 +423,7 @@ async function importLibrary(){
 let openSequence=0;
 function pickPDF(saved,preset=null){
  const sequence=++openSequence;const entry=templateFor();
- screen(saved?'Recuperar '+saved.name:preset?'Fábrica · '+preset.label:'Hoja en blanco');
+ screen(saved?'Recuperar '+saved.name:preset?'Fábrica · '+presetLabel(preset):'Hoja en blanco');
  const heading=$('heading').textContent;
  const active=()=>sequence===openSequence&&!menu.hidden&&$('heading').textContent===heading;
  const t=document.createElement('p');t.textContent='Buscando la hoja del coche…';menu.append(t);
@@ -436,7 +448,7 @@ function pickPDF(saved,preset=null){
    if(bad.length)throw Error('Plantilla incompatible: '+bad.length+' campos no corresponden a los reglajes.');
    if(!active()){await d.destroy();return false}
    page=nextPage;fields=nextFields;fingerprint=fp;currentTemplateHash=hash;r={...values};a={...r};
-   $('notes').value=saved?.comments||'';source=saved?saved.name:preset?'Fábrica · '+preset.label:'Hoja en blanco';
+   $('notes').value=saved?.comments||'';source=saved?saved.name:preset?'Fábrica · '+presetLabel(preset):'Hoja en blanco';
    menu.hidden=true;$('view').hidden=false;$('actions').hidden=false;$('zoom').hidden=false;$('heading').textContent=name(car)+' — '+source;
    scale=Math.max(.3,innerWidth/page.getViewport({scale:1}).width);
    await draw();
