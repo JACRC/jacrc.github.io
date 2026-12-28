@@ -172,7 +172,7 @@ function pickPDF(saved,preset=null){
    const hash=await hashData(data);
    if(preset&&(!entry||hash!==entry.sha256))throw Error('Esta hoja no es la plantilla exacta de los reglajes comprobados.');
    // PDF.js can transfer the buffer to its worker, so retain the original bytes separately.
-   d=await p.getDocument({data:data.slice(),isEvalSupported:false}).promise;const fp=d.fingerprints[0];
+   d=await p.getDocument({data:data.slice(),isEvalSupported:false,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/',cMapPacked:true}).promise;const fp=d.fingerprints[0];
    if(saved&&saved.fingerprint!==fp)throw Error('Este PDF no coincide con el del setup guardado.');
    const nextPage=await d.getPage(1);
    const nextFields=(await nextPage.getAnnotations()).filter(x=>x.subtype==='Widget'&&(x.fieldType==='Tx'||x.fieldType==='Btn'&&!x.pushButton));

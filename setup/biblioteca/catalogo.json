@@ -3048,5 +3048,15 @@
         }
       }
     ]
+  },
+  "YOKOMO:SO 3.0:2024": {
+    "brand": "YOKOMO",
+    "model": "SO 3.0",
+    "year": "2024",
+    "filename": "so3_0_editable.pdf",
+    "url": "https://www.teamyokomo.com/cdn/shop/files/SO3.0_Setting_Sheet_Blank_Editable.pdf?v=3671134115355082675",
+    "path": "biblioteca/yokomo/so3_0_editable.pdf",
+    "sha256": "352e73214f09b0c7c5bdff50e08beaec5f2c5d72f86acbd62e0852b1b2c54339",
+    "presets": []
   }
 }
