@@ -7,7 +7,14 @@
   let promptEvent = null;
   let installed = standalone;
   function showHelp(message) { help.textContent = message; help.hidden = false; }
-  const manual = 'En Chrome, toca ⋮ y elige «Instalar aplicación» o «Instalar y crear acceso directo». Si Chrome ofrece «Instalar» y «Crear acceso directo», elige «Instalar». Abre esta página directamente en Chrome, no desde el navegador interno de ChatGPT.';
+  const ua = navigator.userAgent || '';
+  const appleMobile = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  const manual = appleMobile
+    ? 'Abre esta dirección en Safari. Pulsa Compartir, elige «Añadir a pantalla de inicio», activa «Abrir como app web» si aparece y pulsa Añadir.'
+    : android
+    ? 'En Chrome, toca ⋮ y elige «Instalar aplicación» o «Instalar y crear acceso directo». Si Chrome ofrece «Instalar» y «Crear acceso directo», elige «Instalar». Abre esta página directamente en Chrome, no desde el navegador interno de otra aplicación.'
+    : 'En Chrome o Edge, busca la opción de instalar esta aplicación en la barra de direcciones o en el menú del navegador. También puedes utilizar JACRC Setup directamente desde esta página.';
   panel.hidden = standalone;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
