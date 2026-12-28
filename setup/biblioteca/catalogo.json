@@ -3058,5 +3058,15 @@
     "path": "biblioteca/yokomo/so3_0_editable.pdf",
     "sha256": "352e73214f09b0c7c5bdff50e08beaec5f2c5d72f86acbd62e0852b1b2c54339",
     "presets": []
+  },
+  "YOKOMO:SO 2.0:2023": {
+    "brand": "YOKOMO",
+    "model": "SO 2.0",
+    "year": "2023",
+    "filename": "so2_0_editable.pdf",
+    "url": "https://www.teamyokomo.com/cdn/shop/files/SO2.0_Setting_Sheet_Blank_Editable.pdf?v=11824485490915838927",
+    "path": "biblioteca/yokomo/so2_0_editable.pdf",
+    "sha256": "9b88c729e420841c356728b2dc984df131a2885b87717070b504acc189935314",
+    "presets": []
   }
 }
