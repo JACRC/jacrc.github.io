@@ -143,12 +143,12 @@ function selectCar(){screen('Seleccionar coche');menu.dataset.view='vehicles';co
 function garage(){screen('Mi garaje');menu.dataset.view='home';const grid=element('div','home-grid'),count=cars().length;tile(grid,'Seleccionar coche','car',selectCar,count+(count===1?' coche en tu garaje':' coches en tu garaje'),'tile-primary');tile(grid,'Añadir coche','add',()=>form());tile(grid,'Eliminar coche','trash',removeCars,'','tile-danger');tile(grid,'Biblioteca de hojas','library',importLibrary,'','tile-library');menu.append(grid);const brands=element('section','brands'),strip=element('div','brand-strip');brands.append(element('div','brands-label','Marcas disponibles'));for(const brand of ['XRAY','YOKOMO','ASSOCIATED','SWORKZ','MUGEN','KYOSHO'])strip.append(brandMark(brand));brands.append(strip);menu.append(brands)}
 function removeCars(){screen('Eliminar coche');menu.dataset.view='vehicles';const list=element('div','vehicles');if(!cars().length)status('No tienes coches en el garaje.');for(const c of cars())vehicleButton(list,c,()=>{if(confirm('¿Eliminar '+name(c)+' del garaje? Sus reglajes quedarán archivados en el dispositivo.')){write(garageKey,cars().filter(x=>x.id!==c.id));garage()}});menu.append(list);button('Atrás',garage).className='back-button'}
 const modelVisuals={
- XRAY:{XB2:{photo:'xb2',class:'1/10 · 2WD',sample:'2026'},XB4:{photo:'xb4',class:'1/10 · 4WD',sample:'2026'},XB8E:{photo:'xb8e',class:'1/8 · 4WD',sample:'2026'}},
+ XRAY:{XB2:{photo:'xb2',class:'1/10 · 2WD',sample:'2026'},XB4:{photo:'xb4',class:'1/10 · 4WD',sample:'2026'},XB8E:{photo:'xb8e',class:'1/8 · 4WD',sample:'2026'},XB8:{photo:'xb8',class:'1/8 · 4WD · Nitro'}},
  YOKOMO:{'SO 2.0':{photo:'so20',class:'1/10 · 2WD'},'SO 3.0':{photo:'so30',class:'1/10 · 2WD'}},
  ASSOCIATED:{RC10B7:{photo:'b7',class:'1/10 · 2WD'},RC10B7D:{photo:'b7d',class:'1/10 · 2WD'},'RC10B7.1':{photo:'b71',class:'1/10 · 2WD'},'RC10B7.1D':{photo:'b71d',class:'1/10 · 2WD'},RC10B84:{photo:'b84',class:'1/10 · 4WD'},'RC10B84.1':{photo:'b841',class:'1/10 · 4WD'}},
  SWORKZ:{'S35-5e':{photo:'s35-5e',class:'1/8 · 4WD'},'S14-4D':{photo:'s14-4d',class:'1/10 · 4WD · Tierra'},'S14-4C':{photo:'s14-4c',class:'1/10 · 4WD · Moqueta'},'S12-2C':{photo:'s12-2c',class:'1/10 · 2WD · Moqueta'},'S12-2D':{photo:'s12-2d',class:'1/10 · 2WD · Tierra'}},
  MUGEN:{MSX1:{photo:'msx1',class:'1/10 · 4WD'},'MBX8R ECO':{photo:'mbx8r-eco',class:'1/8 · 4WD'},MSB1:{photo:'msb1',class:'1/10 · 2WD'}},
- KYOSHO:{'INFERNO MP11e':{photo:'mp11e',class:'1/8 · 4WD'},'ULTIMA RB7.5':{photo:'rb75',class:'1/10 · 2WD'},'LAZER ZX7.5':{photo:'zx75',class:'1/10 · 4WD'}}
+ KYOSHO:{'INFERNO MP10e':{photo:'mp10e',class:'1/8 · 4WD'},'INFERNO MP10e TKI2':{photo:'mp10e-tki2',class:'1/8 · 4WD'},'INFERNO MP11e':{photo:'mp11e',class:'1/8 · 4WD'},'ULTIMA RB7.5':{photo:'rb75',class:'1/10 · 2WD'},'LAZER ZX7.5':{photo:'zx75',class:'1/10 · 4WD'}}
 };
 const surfaceLabels={Carpet:'Moqueta',Dirt:'Tierra',Astro:'Césped artificial'};
 const kitLabels={'Carpet Edition':'Edición moqueta','Dirt Edition':'Edición tierra'};
@@ -163,8 +163,9 @@ function spanishSurfaceText(value){return String(value??'')
 const surfaceLabel=value=>surfaceLabels[value]||spanishSurfaceText(value);
 const kitLabel=value=>kitLabels[value]||spanishSurfaceText(value);
 const presetLabel=preset=>spanishSurfaceText(preset.label);
-const carFamily=e=>e.brand==='XRAY'&&e.model.startsWith('XB8E ')?'XB8E':e.model;
+const carFamily=e=>e.brand==='XRAY'&&/^XB8E? /.test(e.model)?e.model.split(' ')[0]:e.model;
 const manufacturerName=brand=>({XRAY:'XRAY',YOKOMO:'Yokomo',ASSOCIATED:'Team Associated',SWORKZ:'SWORKz',MUGEN:'Mugen Seiki',KYOSHO:'Kyosho'}[brand]||brand);
+function yearRanges(years){const runs=[];for(const year of years){const last=runs.at(-1);if(last&&Number(year)===Number(last[1])+1)last[1]=year;else runs.push([year,year])}return runs.map(([a,b])=>a===b?a:a+'–'+b).join(' · ')}
 function addCarForm(){
  screen('Añadir coche');menu.dataset.view='add-car';
  const items=Object.values(catalog);
@@ -186,7 +187,7 @@ function addCarForm(){
   if(v?.photo){const img=document.createElement('img');img.src='/setup-v012/models/'+v.photo+'.jpg';img.alt='';img.loading='lazy';img.onerror=()=>{img.hidden=true;photo.append(icon('car'))};photo.append(img)}else photo.append(icon('car'));
   const info=element('span','add-model-info');info.append(element('strong','add-model-title',family));
   const years=distinct(items.filter(e=>e.brand===brand&&carFamily(e)===family).map(e=>e.year));
-  const meta=[v?.class,years.length===1?years[0]:years[0]+'–'+years[years.length-1]].filter(Boolean).join(' · ');
+  const meta=[v?.class,yearRanges(years)].filter(Boolean).join(' · ');
   info.append(element('span','add-model-meta',meta));
   if(v?.sample&&years.length>1)info.append(element('span','add-model-meta','Foto: edición '+v.sample));
   b.append(photo,info);return b
@@ -209,7 +210,7 @@ function addCarForm(){
     const years=availableYears(),yearSection=section(menu,'Año');yearSection.id='add-year-section';
     choiceGroup(yearSection,years.map(v=>({label:v,value:v})),state.year,setYear);
     const candidates=entries();
-    if(state.year&&state.brand==='XRAY'&&state.family==='XB8E'){
+    if(state.year&&state.brand==='XRAY'&&['XB8E','XB8'].includes(state.family)){
      const type=section(menu,'Tipo de tren delantero');
      if(candidates.length>1){choiceGroup(type,candidates.map(e=>({label:e.model.endsWith('C-HUB')?'C-Hub':'Pivot Ball',value:e.model})),state.model,v=>{state.model=v})}
      else if(candidates.length===1){const label=state.model.endsWith('C-HUB')?'C-Hub':'Pivot Ball';type.append(element('span','add-model-preview',label))}
