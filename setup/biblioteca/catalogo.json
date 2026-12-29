@@ -4546,5 +4546,35 @@
         }
       }
     ]
+  },
+  "KYOSHO:INFERNO MP11e:2026": {
+    "brand": "KYOSHO",
+    "model": "INFERNO MP11e",
+    "year": "2026",
+    "filename": "mp11e_editable.pdf",
+    "url": "https://rsrc.biz/attachment/450-mp11eeditablesetupsheetpdf",
+    "path": "biblioteca/kyosho/mp11e_editable.pdf",
+    "sha256": "bbbbd981e43b14079026c64f662121d6aca5490e2ac4d7f095ada3bb6eaaa0f0",
+    "presets": []
+  },
+  "KYOSHO:ULTIMA RB7.5:2025": {
+    "brand": "KYOSHO",
+    "model": "ULTIMA RB7.5",
+    "year": "2025",
+    "filename": "rb75_editable.pdf",
+    "url": "https://www.kyosho.com/jpn/support/setting/data/34305_ULTIMA%20RB7_5_Setupsheet_V1.02.pdf",
+    "path": "biblioteca/kyosho/rb75_editable.pdf",
+    "sha256": "6013d48e3442424e003b1cccabfad976c39f1e9092ef9effdf7b446bbd59e886",
+    "presets": []
+  },
+  "KYOSHO:LAZER ZX7.5:2026": {
+    "brand": "KYOSHO",
+    "model": "LAZER ZX7.5",
+    "year": "2026",
+    "filename": "zx75_editable.pdf",
+    "url": "https://www.kyosho.com/jpn/support/setting/data/34331_LAZER_ZX7_5_Setupsheet.pdf",
+    "path": "biblioteca/kyosho/zx75_editable.pdf",
+    "sha256": "7900dc012eb3891417a66cebeddbeb2f13fb7162234372bbb520490a7f9ca07e",
+    "presets": []
   }
 }
