@@ -1,8 +1,10 @@
 # JACRC Setup — punto de continuación (15/12/2026)
 
-## Versión estable
-V0.9, validada por Javier en Pixel. Editor publicado en setup/index.html, rama main. Commit de V0.9: 1860e5b2c3e463c222a309fadded5ee035da2a2e.
-URL: https://jacrc.github.io/setup/?v=09
+## Versión oficial vigente (29/12/2026)
+V0.12, aprobada por Javier para publicación como versión definitiva por ahora, a la espera de comentarios externos. URL: https://jacrc.github.io/setup-v012/ . Conserva la instalación previamente confirmada en su Pixel; iPhone/iPad y la instalación como app en ordenador siguen pendientes de prueba física.
+
+## Versión estable histórica
+V0.9, validada por Javier en Pixel. Editor anterior publicado en setup/index.html, hoy redirigido a V0.12. Commit de V0.9: 1860e5b2c3e463c222a309fadded5ee035da2a2e.
 
 ## Objetivo
 Aplicación web multimarca, independiente, sin instalación obligatoria ni registro. Máxima sencillez. Conservar dibujos originales de fabricante. Garaje común futuro con otras aplicaciones JACRC, identificador único por coche y apodo opcional. Datos personales locales; sincronización entre dispositivos no implementada.
@@ -144,3 +146,8 @@ Pruebas: las 29 etiquetas de reglajes están en castellano, las superficies y ed
 - `setup/proyecto.html`: descripción de garaje visual, lápiz de edición, biblioteca y separación kit/superficie; lista completa agrupada por XRAY, Yokomo y Team Associated (19 combinaciones y 29 reglajes de fábrica). Incluye los logotipos originales y el icono real. Se sustituyen las ilustraciones con dirección y pantalla V0.11 por esquemas responsive de la V0.12; las ilustraciones genéricas válidas de navegador se conservan. Se distingue instalación completa Android de acceso directo con insignia Chrome, se explica la actualización sin reinstalar y se protege el almacenamiento existente. V0.11 se conserva.
 - Guía revisada frente a documentación oficial de [Chrome](https://support.google.com/chrome/answer/9658361?hl=es&co=GENIE.Platform%3DAndroid), [Safari iPhone](https://support.apple.com/es-es/guide/iphone/iphea86e5236/ios) y [Safari iPad](https://support.apple.com/es-es/guide/ipad/ipad8f1f7a29/ipados). Android (Pixel 7 Pro) instalado y confirmado por Javier anteriormente; iPhone/iPad y la instalación como app en ordenador no se dan por comprobados en dispositivos reales.
 - Se mantiene identidad, manifest, iconos, URL de inicio, alcance del service worker, almacenamiento y editor de la PWA V0.12. Sólo se mejora `install.js` con instrucciones alternativas adaptadas al sistema (Android Chrome, iPhone/iPad Safari, ordenador), y se actualiza su referencia a v=3 para evitar caché obsoleta. Prueba simulada del diálogo nativo, cancelación, modo instalado y ayudas alternativas superada. La instalación no es necesaria para usar la aplicación desde el navegador.
+
+
+### 29/12/2026 — Publicación oficial de V0.12
+
+Javier aprueba la aplicación actual como definitiva por ahora, a la espera de comentarios externos. Se eliminan las etiquetas públicas de pruebas de Setup y se actualizan web y guía. Se retiran V0.11, V0.9 y la vista preliminar V0.12 de sus antiguas direcciones: `setup/`, `setup/pruebas.html` y `setup/pruebas-v012.html` redirigen a `/setup-v012/`. Se retiran los instaladores y manifiestos obsoletos; los dos antiguos service workers conservan sus URL únicamente para compatibilidad, sin interceptar navegación ni modificar datos. Las versiones anteriores se respaldan en la rama `archivo/setup-v011-y-previas` (commit `8fead780019faeb2af7a76c621cfe5d4d4dabda7`). Se mantienen idénticos el ID, URL, scope, iconos, referencias de instalación, service worker de V0.12, claves de almacenamiento y biblioteca oficial. Sólo cambia la descripción del manifiesto. No hay migración ni borrado de datos ni necesidad de reinstalar la V0.12. Las pruebas automatizadas de las 19 combinaciones, 29 presets, edición, guardado, recuperación y diálogo de instalación pasan. La aceptación externa y la comprobación de la nueva publicación en el Pixel siguen pendientes.
